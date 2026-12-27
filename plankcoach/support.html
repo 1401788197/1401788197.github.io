@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support & FAQ · 撑住了么 (PlankCoach)</title>
+  <meta name="description" content="Technical support, FAQ, and Shortcuts setup guide for PlankCoach (撑住了么) iOS App." />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <style>
+    :root {
+      --bg: #07060E;
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #F5F7FF;
+      --text-secondary: rgba(235, 240, 255, 0.76);
+      --text-tertiary: rgba(235, 240, 255, 0.48);
+      --purple: #7C5CFF;
+      --blue: #5B8CFF;
+      --cyan: #3DDCFF;
+      --pearl: #D6CAFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    body {
+      background-image:
+        radial-gradient(600px 380px at 12% 0%, rgba(124, 92, 255, 0.24), transparent 65%),
+        radial-gradient(520px 340px at 88% 4%, rgba(61, 220, 255, 0.15), transparent 62%);
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 15px; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--purple), var(--blue) 55%, var(--cyan));
+      color: #07060E; border-color: transparent;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(124, 92, 255, 0.14), rgba(61, 220, 255, 0.08));
+      border: 1px solid rgba(61, 220, 255, 0.28);
+      border-radius: 22px; padding: 24px; margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px;
+      background: linear-gradient(135deg, #FFFFFF, var(--pearl) 65%, var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--text-secondary); font-size: 15px; margin-bottom: 18px; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 12px;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--blue) 55%, var(--cyan));
+      color: #07060E;
+    }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 20px; margin-bottom: 12px;
+    }
+    .faq-item h2 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .faq-item p, .faq-item li { font-size: 14px; color: var(--text-secondary); }
+    .faq-item ol { padding-left: 20px; margin-top: 6px; }
+    .faq-item li { margin-bottom: 4px; }
+    .section-label { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--cyan); text-transform: uppercase; margin: 26px 0 12px; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; color: var(--text-tertiary); }
+    .nav-links { display: flex; gap: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" id="brand-link" href="index.html">
+        <img src="app-icon.png" alt="PlankCoach Icon" />
+        <span id="brand-name">撑住了么</span>
+      </a>
+      <nav class="lang-bar" aria-label="Language">
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-card">
+        <h1 id="page-title"></h1>
+        <p class="subtitle" id="page-subtitle"></p>
+        <div class="contact-row">
+          <a class="btn btn-primary" href="mailto:shengjie1875@163.com" id="btn-email"></a>
+          <a class="btn btn-secondary" href="https://github.com/1401788197/plankcoach-site/issues" target="_blank" rel="noopener" id="btn-issues"></a>
+        </div>
+      </section>
+
+      <div class="section-label" id="faq-label"></div>
+      <div id="faqs"></div>
+    </main>
+
+    <footer class="nav-footer">
+      <span id="footer-copy"></span>
+      <div class="nav-links">
+        <a id="link-home" href="index.html"></a>
+        <a id="link-privacy" href="privacy.html"></a>
+        <a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SUPPORT = {
+      'zh-Hans': {
+        docTitle: '技术支持与 FAQ · 撑住了么 (PlankCoach)',
+        brand: '撑住了么',
+        title: '技术支持与帮助中心',
+        subtitle: '遇到使用问题、功能建议或反馈 Bug，欢迎直接发邮件或提交公开 Issue，我们通常会在 2 个工作日内回复。',
+        btnEmail: '发送邮件：shengjie1875@163.com',
+        btnIssues: 'GitHub 反馈问题',
+        faqLabel: '常见问题（FAQ）',
+        linkHome: '← 返回主页',
+        linkPrivacy: '隐私政策',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        faqs: [
+          {
+            q: '1. 如何让灵动岛到点自动弹出？',
+            p: '由于 iOS 系统限制纯本地离线应用在后台自行拉起灵动岛，你只需一次性配置系统「快捷指令」自动化，即可 100% 离线到点自动弹出：',
+            ol: [
+              '打开 iPhone 自带「快捷指令」App，切到底部「自动化」标签；',
+              '点右上角「+」，选择「特定时间」，设为你的每日开练时间并勾选「立即运行」；',
+              '搜索并添加「撑住了么 → 召唤阿铁上灵动岛催促健身」，保存即刻生效。'
+            ]
+          },
+          {
+            q: '2. 我的 iPhone 没有灵动岛，可以正常使用吗？',
+            p: '完全可以。没有灵动岛的机型会自动切换为「锁屏实时活动卡片 + 桌面/锁屏小组件 + 本地三级定时通知」通道，所有勋章、等级和防糊弄门槛规则均完全一致。如果关闭了系统「实时活动」权限，也会自动降级为 App 内督战模式。'
+          },
+          {
+            q: '3. 最低消岛/通关门槛与「当日累计」怎么设置？',
+            p: '打开 App 底部「提醒」标签页，即可调节 10～600 秒的最低门槛（提供 15/30/45/60/90/120 秒快捷预设及 ±5 秒微调），并可自由开关「允许当日累计达标」。未达门槛时点击结束会弹出拦截提醒，但你仍可选择「先记入历史」。'
+          },
+          {
+            q: '4. 训练记录存在哪里？换手机或卸载会怎样？',
+            p: '「撑住了么」坚持 100% 纯本地离线运行，没有云端服务器或账号体系。所有训练记录、勋章与连胜都只保存在当前设备本地沙盒中。卸载 App 后数据会被 iOS 一并删除，无法从开发者端找回。'
+          },
+          {
+            q: '5. 如何开关语音播报、震动报时与呼吸纠偏提示？',
+            p: '进入「提醒」标签页下滑至「训练体验与姿势引导」，即可单独开关「3-2-1 倒计时」「每 30 秒触觉震动」「训练语音播报」与「姿势纠偏与呼吸节拍引导」。语音播报使用系统离线语音引擎，会自动压低背景音乐而不打断听歌。'
+          },
+          {
+            q: '6. 如何查看你们的隐私政策？',
+            p: '你可以在 App 内「提醒 → 关于与隐私 → 隐私政策」随时查看，或直接访问 <a href="privacy.html?lang=zh-Hans">在线隐私政策页面</a>。'
+          }
+        ]
+      },
+      'zh-Hant': {
+        docTitle: '技術支援與 FAQ · 撐住了嗎 (PlankCoach)',
+        brand: '撐住了嗎',
+        title: '技術支援與說明中心',
+        subtitle: '若有使用問題、功能建議或 Bug 回報，歡迎寄送電子郵件或提交 Issue，我們通常會在 2 個工作天內回覆。',
+        btnEmail: '寄信至：shengjie1875@163.com',
+        btnIssues: 'GitHub 問題回報',
+        faqLabel: '常見問題（FAQ）',
+        linkHome: '← 返回首頁',
+        linkPrivacy: '隱私權政策',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        faqs: [
+          {
+            q: '1. 如何讓動態島準時自動彈出？',
+            p: '受限於 iOS 系統對純離線 App 背景行為的規範，只需設定一次系統「捷徑」自動化即可完全離線準時彈出：',
+            ol: [
+              '開啟 iPhone 內建「捷徑」App，切換至「自動化」分頁；',
+              '點擊右上角「+」，選擇「特定時間」，設定開練時間並勾選「立即執行」；',
+              '搜尋並加入「撐住了嗎 → 召喚阿鐵上動態島督戰」後儲存即可。'
+            ]
+          },
+          {
+            q: '2. 沒有動態島的 iPhone 可以正常使用嗎？',
+            p: '完全可以。系統會自動切換為「鎖定畫面即時動態 + 桌面／鎖定畫面小工具 + 本機三級通知」，所有勳章與門檻功能完全相同。'
+          },
+          {
+            q: '3. 如何調整最低門檻與當日累計規則？',
+            p: '前往 App 底部「提醒」分頁即可設定 10～600 秒的最低門檻，並切換是否允許「當日累計達標」。'
+          },
+          {
+            q: '4. 資料儲存在哪裡？',
+            p: '本 App 為 100% 純本機離線設計，無帳號與雲端伺服器。解除安裝後本機紀錄將一併由系統刪除。'
+          },
+          {
+            q: '5. 如何關閉語音播報或呼吸節拍引導？',
+            p: '在「提醒」分頁下滑至「訓練體驗與姿勢引導」即可個別切換開關。'
+          },
+          {
+            q: '6. 哪裡可以查看隱私權政策？',
+            p: '請點擊 <a href="privacy.html?lang=zh-Hant">線上隱私權政策</a>，或於 App 內「提醒」頁面檢視。'
+          }
+        ]
+      },
+      'en': {
+        docTitle: 'Support & FAQ · PlankCoach',
+        brand: 'PlankCoach',
+        title: 'Support & Help Center',
+        subtitle: 'Questions, feedback, or bug reports? Reach out directly via email or GitHub Issues. We typically respond within 2 business days.',
+        btnEmail: 'Email: shengjie1875@163.com',
+        btnIssues: 'GitHub Issues',
+        faqLabel: 'Frequently Asked Questions',
+        linkHome: '← Home',
+        linkPrivacy: 'Privacy Policy',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        faqs: [
+          {
+            q: '1. How do I make the Dynamic Island pop up automatically on time?',
+            p: 'Because iOS does not allow offline apps to launch Live Activities from the background on their own, set up a one-time Apple Shortcuts Automation:',
+            ol: [
+              'Open the Apple Shortcuts app and switch to the Automation tab;',
+              'Tap +, select Time of Day, choose your workout time, and select Run Immediately;',
+              'Search for and add "PlankCoach → Summon Coach Iron to Dynamic Island", then save.'
+            ]
+          },
+          {
+            q: '2. Does PlankCoach work on iPhones without Dynamic Island?',
+            p: 'Yes! On iPhones without Dynamic Island, Coach Iron seamlessly uses Lock Screen Live Activities, Home/Lock Screen widgets, and 3-stage local notifications. If Live Activities are disabled in Settings, it falls back to in-app coaching with all trophies still unlockable.'
+          },
+          {
+            q: '3. How do I adjust the minimum goal and cumulative mode?',
+            p: 'Open the Reminders tab to set your minimum plank goal (10–600 seconds, with presets and ±5s fine-tuning) and toggle "Allow daily cumulative clear". Stopping below the goal triggers a friendly coach intercept, while still letting you log the workout.'
+          },
+          {
+            q: '4. Where is my workout history stored?',
+            p: 'PlankCoach is 100% offline with no cloud server or account system. All records, streaks, and trophies live solely on your device. Uninstalling the app permanently removes local data.'
+          },
+          {
+            q: '5. How do I toggle voice prompts, haptics, or breathing cues?',
+            p: 'Go to the Reminders tab and scroll to Workout & Form Guidance to individually toggle the 3-2-1 countdown, 30s haptic pulse, voice coach prompts, and form/breathing cues. Voice prompts duck background music without pausing playback.'
+          },
+          {
+            q: '6. Where can I read the Privacy Policy?',
+            p: 'Open the app under Reminders → About & Privacy, or visit our <a href="privacy.html?lang=en">online Privacy Policy</a>.'
+          }
+        ]
+      },
+      'ja': {
+        docTitle: 'サポート・FAQ · PlankCoach',
+        brand: 'PlankCoach',
+        title: 'サポート・ヘルプセンター',
+        subtitle: '使い方のご質問・ご要望・不具合のご報告は、メールまたは GitHub Issues までお気軽にご連絡ください。通常 2 営業日以内に返信いたします。',
+        btnEmail: 'メール：shengjie1875@163.com',
+        btnIssues: 'GitHub Issues',
+        faqLabel: 'よくある質問（FAQ）',
+        linkHome: '← ホームに戻る',
+        linkPrivacy: 'プライバシーポリシー',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        faqs: [
+          {
+            q: '1. 指定時刻にダイナミックアイランドを自動表示するには？',
+            p: 'iOS の仕様上、完全オフラインアプリがバックグラウンドから直接ライブアクティビティを起動できないため、iOS 標準「ショートカット」で自動化を設定してください：',
+            ol: [
+              '「ショートカット」アプリを開き、「オートメーション」タブへ移動；',
+              '右上の「+」から「時刻」を選び、トレーニング時刻と「すぐに実行」を選択；',
+              '「PlankCoach → 鬼コーチを召喚」を追加して保存すれば完了です。'
+            ]
+          },
+          {
+            q: '2. ダイナミックアイランド非対応の iPhone でも使えますか？',
+            p: 'はい。ロック画面ライブアクティビティ、ウィジェット、ローカル通知に自動切り替えされ、バッジや連続記録もすべて利用できます。'
+          },
+          {
+            q: '3. 最低目標秒数や累計モードの変更方法は？',
+            p: 'アプリ下部の「リマインダー」タブから 10〜600 秒の範囲で調整でき、当日累計モードのオン／オフも切り替えられます。'
+          },
+          {
+            q: '4. 記録データはどこに保存されますか？',
+            p: 'すべて端末内にのみ保存されます。クラウドやアカウントは使用していないため、アプリを削除するとデータも消去されます。'
+          },
+          {
+            q: '5. 音声ガイドや振動のオン／オフ方法は？',
+            p: '「リマインダー」タブのトレーニング体験設定から個別に変更できます。'
+          },
+          {
+            q: '6. プライバシーポリシーはどこで確認できますか？',
+            p: '<a href="privacy.html?lang=ja">プライバシーポリシー</a>ページ、またはアプリ内の「リマインダー」画面から確認できます。'
+          }
+        ]
+      },
+      'ko': {
+        docTitle: '지원 및 FAQ · PlankCoach',
+        brand: 'PlankCoach',
+        title: '지원 및 고객 센터',
+        subtitle: '사용 문의, 기능 제안 또는 버그 신고는 이메일이나 GitHub Issues로 보내 주세요. 보통 영업일 기준 2일 이내에 답변드립니다.',
+        btnEmail: '이메일: shengjie1875@163.com',
+        btnIssues: 'GitHub Issues',
+        faqLabel: '자주 묻는 질문(FAQ)',
+        linkHome: '← 홈으로',
+        linkPrivacy: '개인정보 처리방침',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        faqs: [
+          {
+            q: '1. 정해진 시간에 다이나믹 아일랜드를 자동으로 띄우려면?',
+            p: 'iOS 보안 정책상 오프라인 앱이 백그라운드에서 직접 실시간 활동을 띄울 수 없어 Apple 단축어 자동화를 1회 설정하면 됩니다:',
+            ol: [
+              'iPhone 기본 「단축어」 앱의 「자동화」 탭으로 이동;',
+              '우측 상단 + 버튼을 눌러 「특정 시간」을 선택하고 「즉시 실행」 체크;',
+              '「PlankCoach → 코치 아이언 소환」을 추가하고 저장하면 완료됩니다.'
+            ]
+          },
+          {
+            q: '2. 다이나믹 아일랜드가 없는 iPhone에서도 사용 가능한가요?',
+            p: '네, 가능합니다. 잠금 화면 실시간 활동, 위젯, 로컬 알림으로 자동 전환되며 모든 배지와 기록 기능을 그대로 사용할 수 있습니다.'
+          },
+          {
+            q: '3. 최소 목표 시간과 일일 누적 모드는 어디서 설정하나요?',
+            p: '하단 「알림」 탭에서 10~600초 범위로 목표를 조정하고 일일 누적 달성 모드를 켜거나 끌 수 있습니다.'
+          },
+          {
+            q: '4. 운동 기록은 어디에 저장되나요?',
+            p: '100% 기기 내 오프라인으로 저장됩니다. 서버나 계정이 없으며 앱을 삭제하면 로컬 데이터도 함께 삭제됩니다.'
+          },
+          {
+            q: '5. 음성 안내 및 호흡 가이드 설정은 어떻게 바꾸나요?',
+            p: '「알림」 탭의 운동 경험 및 자세 안내 항목에서 각각 켜고 끌 수 있습니다.'
+          },
+          {
+            q: '6. 개인정보 처리방침은 어디서 볼 수 있나요?',
+            p: '<a href="privacy.html?lang=ko">온라인 개인정보 처리방침</a> 또는 앱 내 「알림」 탭에서 확인할 수 있습니다.'
+          }
+        ]
+      }
+    };
+
+    function detectLang() {
+      const p = new URLSearchParams(location.search).get('lang');
+      if (p && SUPPORT[p]) return p;
+      const saved = localStorage.getItem('pc_site_lang');
+      if (saved && SUPPORT[saved]) return saved;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('zh-hant') || nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-mo')) return 'zh-Hant';
+      if (nav.startsWith('zh')) return 'zh-Hans';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('ko')) return 'ko';
+      return 'en';
+    }
+
+    function render(lang) {
+      const t = SUPPORT[lang] || SUPPORT.en;
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      localStorage.setItem('pc_site_lang', lang);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const q = '?lang=' + encodeURIComponent(lang);
+      document.getElementById('brand-link').href = 'index.html' + q;
+      document.getElementById('link-home').href = 'index.html' + q;
+      document.getElementById('link-privacy').href = 'privacy.html' + q;
+
+      document.getElementById('brand-name').textContent = t.brand;
+      document.getElementById('page-title').textContent = t.title;
+      document.getElementById('page-subtitle').textContent = t.subtitle;
+      document.getElementById('btn-email').textContent = t.btnEmail;
+      document.getElementById('btn-issues').textContent = t.btnIssues;
+      document.getElementById('faq-label').textContent = t.faqLabel;
+      document.getElementById('link-home').textContent = t.linkHome;
+      document.getElementById('link-privacy').textContent = t.linkPrivacy;
+      document.getElementById('footer-copy').textContent = t.footer;
+
+      const wrap = document.getElementById('faqs');
+      wrap.innerHTML = t.faqs.map(f => {
+        const list = f.ol ? '<ol>' + f.ol.map(i => `<li>${i}</li>`).join('') + '</ol>' : '';
+        return `<article class="faq-item"><h2>${f.q}</h2><p>${f.p}</p>${list}</article>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        history.replaceState(null, '', '?lang=' + encodeURIComponent(lang));
+        render(lang);
+      });
+    });
+
+    render(detectLang());
+  </script>
+</body>
+</html>

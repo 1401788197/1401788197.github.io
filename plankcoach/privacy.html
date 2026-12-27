@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · 撑住了么 (PlankCoach)</title>
+  <meta name="description" content="Privacy Policy for PlankCoach (撑住了么) iOS App. 100% on-device, zero data collection." />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <style>
+    :root {
+      --bg: #07060E;
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #F5F7FF;
+      --text-secondary: rgba(235, 240, 255, 0.76);
+      --text-tertiary: rgba(235, 240, 255, 0.48);
+      --purple: #7C5CFF;
+      --blue: #5B8CFF;
+      --cyan: #3DDCFF;
+      --pearl: #D6CAFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    body {
+      background-image:
+        radial-gradient(600px 380px at 12% 0%, rgba(124, 92, 255, 0.24), transparent 65%),
+        radial-gradient(520px 340px at 88% 4%, rgba(61, 220, 255, 0.15), transparent 62%);
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 15px; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--purple), var(--blue) 55%, var(--cyan));
+      color: #07060E; border-color: transparent;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(124, 92, 255, 0.14), rgba(61, 220, 255, 0.08));
+      border: 1px solid rgba(124, 92, 255, 0.3);
+      border-radius: 22px; padding: 24px; margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px;
+      background: linear-gradient(135deg, #FFFFFF, var(--pearl) 65%, var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .meta { color: var(--text-tertiary); font-size: 13px; margin-bottom: 12px; }
+    .summary { color: var(--text); font-size: 15px; font-weight: 500; }
+    .section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 20px 22px; margin-bottom: 14px;
+    }
+    .section h2 { font-size: 17px; font-weight: 700; color: var(--cyan); margin-bottom: 10px; }
+    .section p { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 8px; }
+    .section p:last-child { margin-bottom: 0; }
+    .section ul { padding-left: 20px; color: var(--text-secondary); font-size: 14.5px; }
+    .section li { margin-bottom: 6px; }
+    .section li strong { color: var(--text); }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; color: var(--text-tertiary); }
+    .nav-links { display: flex; gap: 16px; }
+    code { background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 5px; font-size: 13px; color: var(--pearl); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" id="brand-link" href="index.html">
+        <img src="app-icon.png" alt="PlankCoach Icon" />
+        <span id="brand-name">撑住了么</span>
+      </a>
+      <nav class="lang-bar" aria-label="Language">
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-card">
+        <h1 id="page-title"></h1>
+        <div class="meta" id="page-meta"></div>
+        <p class="summary" id="page-summary"></p>
+      </section>
+      <div id="sections"></div>
+    </main>
+
+    <footer class="nav-footer">
+      <span id="footer-copy"></span>
+      <div class="nav-links">
+        <a id="link-home" href="index.html"></a>
+        <a id="link-support" href="support.html"></a>
+        <a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const PRIVACY = {
+      'zh-Hans': {
+        docTitle: '隐私政策 · 撑住了么 (PlankCoach)',
+        brand: '撑住了么',
+        title: '隐私政策',
+        meta: '应用名称：撑住了么（PlankCoach） · 开发维护者：Shengjie Zhang · 生效与更新日期：2026-12-24',
+        summary: '核心承诺：「撑住了么」（PlankCoach）是一款 100% 纯本地、离线运行的 iOS 专注平板支撑应用。我们没有后台服务器、没有账号体系、不接入任何第三方广告/统计/追踪 SDK，也不收集、不传输、不共享、不出售您的任何个人数据或健康信息。',
+        linkHome: '← 返回主页',
+        linkSupport: '技术支持与 FAQ',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        sections: [
+          {
+            h: '1. 我们收集哪些数据',
+            p: ['不收集任何数据。本应用不会向开发者或任何第三方发送网络请求，不收集姓名、手机号、邮箱、设备标识符（IDFA/IDFV）、精确位置、通讯录、健康数据、崩溃日志或使用行为分析数据。']
+          },
+          {
+            h: '2. 本地数据存储与删除',
+            ul: [
+              '<strong>存储内容：</strong>您的平板支撑训练时长、历史最佳纪录、连胜天数、冻结护盾、经验等级、勋章解锁状态以及提醒偏好设置。',
+              '<strong>存储位置：</strong>全部仅存储在您设备的本地应用沙盒中（<code>Documents</code> 目录及系统 <code>UserDefaults</code> / 同应用组容器），用于主应用、灵动岛与桌面/锁屏小组件之间的本机状态展示。',
+              '<strong>数据控制与删除：</strong>您可随时卸载本应用，iOS 系统会立即彻底删除全部本地存储数据，开发者侧没有任何云端备份。'
+            ]
+          },
+          {
+            h: '3. 系统权限使用说明（均为可选）',
+            ul: [
+              '<strong>通知权限：</strong>仅用于在您设定的时间发送本机定时训练提醒与未完成跟进通知，达标后自动取消当日剩余通知。不涉及远程推送服务器。',
+              '<strong>添加到相册（NSPhotoLibraryAddUsageDescription）：</strong>仅当您在结算页主动点击「保存相册」时，用于将生成的战报分享海报写入系统相册。',
+              '<strong>选取照片（NSPhotoLibraryUsageDescription / 系统 PhotosPicker）：</strong>仅当您主动选择「拍照贴纸」模板并挑选照片作为海报背景时，在设备本地完成图像合成，照片绝不会离开您的设备。',
+              '<strong>实时活动与桌面/锁屏小组件：</strong>仅用于在本机灵动岛、锁屏或主屏幕展示当前督战进度与连胜状态。',
+              '<strong>语音播报（AVSpeechSynthesizer）：</strong>纯离线调用 iOS 系统内置语音引擎进行计时与姿势纠偏播报，不申请麦克风权限、不进行任何录音。'
+            ]
+          },
+          {
+            h: '4. 第三方服务与追踪声明',
+            p: ['本应用不集成任何第三方 SDK、广告框架、分析工具或跨应用追踪技术（NSPrivacyTracking = false）。']
+          },
+          {
+            h: '5. 儿童隐私',
+            p: ['本应用不收集包括 13 周岁（或当地法律规定年龄）以下儿童在内的任何用户的个人数据。']
+          },
+          {
+            h: '6. 健康与健身免责说明',
+            p: ['应用内关于平板支撑姿势要点与人体适应阶段的说明仅作一般健身科普参考，不构成医疗诊断、治疗或康复建议。如您存在腰椎、肩颈、心血管等健康问题，请在运动前咨询专业医生或理疗师，训练中若出现不适请立即停止。']
+          },
+          {
+            h: '7. 隐私政策更新与联系方式',
+            p: [
+              '若未来版本新增联网能力或变更数据处理方式，我们会在应用内及本页面同步更新隐私政策与生效日期，并在必要时征得您的同意。',
+              '如对本隐私政策有任何疑问，请通过电子邮件联系：<a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a>，或在 <a href="https://github.com/1401788197/plankcoach-site/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈。'
+            ]
+          }
+        ]
+      },
+      'zh-Hant': {
+        docTitle: '隱私權政策 · 撐住了嗎 (PlankCoach)',
+        brand: '撐住了嗎',
+        title: '隱私權政策',
+        meta: '應用程式名稱：撐住了嗎（PlankCoach） · 開發維護者：Shengjie Zhang · 生效與更新日期：2026-12-24',
+        summary: '核心承諾：「撐住了嗎」（PlankCoach）是一款 100% 純本機、離線運作的 iOS 專注棒式訓練應用程式。我們沒有後端伺服器、沒有帳號系統、不接入任何第三方廣告／統計／追蹤 SDK，也不蒐集、不傳輸、不共享或出售您的任何個人資料或健康資訊。',
+        linkHome: '← 返回首頁',
+        linkSupport: '技術支援與 FAQ',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        sections: [
+          {
+            h: '1. 我們蒐集哪些資料',
+            p: ['不蒐集任何資料。本應用程式不會向開發者或任何第三方發送網路請求，也不會蒐集姓名、聯絡方式、裝置識別碼（IDFA/IDFV）、位置、健康資料、當機日誌或使用分析資料。']
+          },
+          {
+            h: '2. 本機資料儲存與刪除',
+            ul: [
+              '<strong>儲存內容：</strong>棒式訓練時長、歷史最佳紀錄、連勝天數、凍結護盾、等級經驗、勳章解鎖紀錄及提醒設定。',
+              '<strong>儲存位置：</strong>僅儲存於您裝置的本機沙盒（<code>Documents</code> 與 <code>UserDefaults</code> / App Group 容器），供主程式、動態島與桌面／鎖定畫面小工具同步顯示。',
+              '<strong>刪除方式：</strong>您可隨時解除安裝本應用程式，iOS 系統會立即完全清除所有本機資料。開發者端無任何雲端備份。'
+            ]
+          },
+          {
+            h: '3. 系統權限說明（皆為選用）',
+            ul: [
+              '<strong>通知權限：</strong>僅用於在設定時間傳送本機訓練提醒與跟進通知，達標後自動取消當日剩餘提醒。',
+              '<strong>儲存至相簿（NSPhotoLibraryAddUsageDescription）：</strong>僅在您主動點擊「儲存相簿」時，用於寫入戰報分享海報。',
+              '<strong>選取照片（NSPhotoLibraryUsageDescription / PhotosPicker）：</strong>僅在您主動選擇「拍照貼紙」背景時於本機合成，照片不會上傳或離開裝置。',
+              '<strong>即時動態與小工具：</strong>僅用於在本機動態島、鎖定畫面或主畫面顯示訓練督戰狀態。',
+              '<strong>語音播報（AVSpeechSynthesizer）：</strong>完全離線呼叫系統語音引擎，不使用麥克風、不錄音。'
+            ]
+          },
+          {
+            h: '4. 第三方服務與追蹤聲明',
+            p: ['本應用程式未整合任何第三方 SDK、廣告框架、分析工具或跨應用程式追蹤技術（NSPrivacyTracking = false）。']
+          },
+          {
+            h: '5. 兒童隱私',
+            p: ['本應用程式不蒐集包括兒童在內的任何使用者個人資料。']
+          },
+          {
+            h: '6. 健康與運動免責聲明',
+            p: ['應用程式內的姿勢教學與身體變化階段僅供一般健身科普參考，不構成醫療建議。如有腰椎、肩頸或心血管相關疑慮，運動前請諮詢專業醫療人員。']
+          },
+          {
+            h: '7. 政策更新與聯絡方式',
+            p: [
+              '若未來版本變更資料處理方式，我們將於本頁更新內容與生效日期。',
+              '聯絡信箱：<a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a> · <a href="https://github.com/1401788197/plankcoach-site/issues" target="_blank" rel="noopener">GitHub Issues</a>'
+            ]
+          }
+        ]
+      },
+      'en': {
+        docTitle: 'Privacy Policy · PlankCoach',
+        brand: 'PlankCoach',
+        title: 'Privacy Policy',
+        meta: 'App: PlankCoach (撑住了么) · Developer: Shengjie Zhang · Effective & Updated: 2026-12-24',
+        summary: 'Core promise: PlankCoach is a 100% on-device, offline iOS plank coaching app. We operate no servers, require no accounts, integrate zero third-party ad, analytics, or tracking SDKs, and do not collect, transmit, share, or sell any personal or health data.',
+        linkHome: '← Home',
+        linkSupport: 'Support & FAQ',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        sections: [
+          {
+            h: '1. Data We Collect',
+            p: ['None. PlankCoach makes no network requests to the developer or any third party. We do not collect names, email addresses, device identifiers (IDFA/IDFV), location, contacts, health records, crash reports, or usage analytics.']
+          },
+          {
+            h: '2. Local Storage & Deletion',
+            ul: [
+              '<strong>What is stored:</strong> Your plank workout durations, personal best, streaks, freeze shields, XP level, trophies, and reminder preferences.',
+              '<strong>Where it lives:</strong> Exclusively inside your device\'s local app sandbox (<code>Documents</code> and <code>UserDefaults</code> / App Group container) to power the app, Dynamic Island, and widgets.',
+              '<strong>Deletion:</strong> Uninstalling PlankCoach permanently deletes all local data via iOS. Because there is no cloud backend, no copy exists on our side.'
+            ]
+          },
+          {
+            h: '3. Optional System Permissions',
+            ul: [
+              '<strong>Notifications:</strong> Used solely for local scheduled workout reminders and follow-ups. Completing your daily goal automatically cancels remaining reminders for that day. No remote push server is used.',
+              '<strong>Photos Add-Only (NSPhotoLibraryAddUsageDescription):</strong> Used only when you tap Save Photo to export a victory share poster to your Photos library.',
+              '<strong>Photos Selection (NSPhotoLibraryUsageDescription / PhotosPicker):</strong> Used only when you choose a photo as the background for the Photo Sticker poster. Composition happens entirely on-device and photos never leave your iPhone.',
+              '<strong>Live Activities & Widgets:</strong> Used only to display local workout reminder status on Dynamic Island, Lock Screen, and Home Screen.',
+              '<strong>Voice Coach (AVSpeechSynthesizer):</strong> Uses iOS\'s built-in offline speech engine for timer and form cues. PlankCoach never accesses the microphone or records audio.'
+            ]
+          },
+          {
+            h: '4. Third-Party Services & Tracking',
+            p: ['PlankCoach includes no third-party SDKs, advertising frameworks, analytics tools, or cross-app tracking (NSPrivacyTracking = false).']
+          },
+          {
+            h: '5. Children\'s Privacy',
+            p: ['We do not knowingly collect personal information from anyone, including children under 13 (or the minimum age required by local law).']
+          },
+          {
+            h: '6. Health & Fitness Disclaimer',
+            p: ['Form guidance and body adaptation stages in PlankCoach are for general fitness education only and do not constitute medical advice. Consult a qualified professional before exercising if you have back, neck, shoulder, or cardiovascular conditions, and stop immediately if you feel pain or dizziness.']
+          },
+          {
+            h: '7. Updates & Contact',
+            p: [
+              'If future versions introduce any network features or change how data is handled, this policy and its effective date will be updated accordingly.',
+              'Questions? Email <a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a> or open an issue on <a href="https://github.com/1401788197/plankcoach-site/issues" target="_blank" rel="noopener">GitHub Issues</a>.'
+            ]
+          }
+        ]
+      },
+      'ja': {
+        docTitle: 'プライバシーポリシー · PlankCoach',
+        brand: 'PlankCoach',
+        title: 'プライバシーポリシー',
+        meta: 'アプリ名：PlankCoach · 開発者：Shengjie Zhang · 施行・最終更新日：2026-12-24',
+        summary: '基本方針：PlankCoach は 100% 端末内・オフラインで動作する iOS 向けプランク専門アプリです。サーバー、アカウント、広告・解析・トラッキング SDK は一切使用せず、個人情報や健康データの収集・送信・共有・販売を行いません。',
+        linkHome: '← ホームに戻る',
+        linkSupport: 'サポート・FAQ',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        sections: [
+          {
+            h: '1. 収集するデータ',
+            p: ['一切ありません。本アプリは開発者や第三者へ通信を行わず、氏名・連絡先・端末識別子（IDFA/IDFV）・位置情報・健康データ・クラッシュログ・利用統計を収集しません。']
+          },
+          {
+            h: '2. 端末内保存と削除',
+            ul: [
+              '<strong>保存内容：</strong>プランクの記録時間、自己ベスト、連続日数、フリーズシールド、経験値・レベル、バッジ、リマインダー設定。',
+              '<strong>保存場所：</strong>お使いの iPhone のローカル領域（<code>Documents</code> および <code>UserDefaults</code> / App Group）にのみ保存され、アプリ・ダイナミックアイランド・ウィジェット間の表示に利用されます。',
+              '<strong>削除方法：</strong>アプリを削除すると端末内の全データが完全に消去されます。クラウド上の控えは存在しません。'
+            ]
+          },
+          {
+            h: '3. システム権限の利用目的（すべて任意）',
+            ul: [
+              '<strong>通知：</strong>設定した時刻にローカル通知を届けるために使用します。目標達成時は当日の残り通知を自動キャンセルします。',
+              '<strong>写真への保存（NSPhotoLibraryAddUsageDescription）：</strong>シェアポスターを「写真」に保存する操作を行った時のみ使用します。',
+              '<strong>写真の選択（NSPhotoLibraryUsageDescription / PhotosPicker）：</strong>写真ステッカーの背景を選ぶ時のみ端末内で合成します。外部へ送信されることはありません。',
+              '<strong>ライブアクティビティ・ウィジェット：</strong>ダイナミックアイランドやロック画面にローカルの進捗状態を表示するためだけに使用します。',
+              '<strong>音声コーチ（AVSpeechSynthesizer）：</strong>iOS 内蔵のオフライン音声合成を利用します。マイクへのアクセスや録音は行いません。'
+            ]
+          },
+          {
+            h: '4. 第三者サービスとトラッキング',
+            p: ['第三者 SDK、広告、解析ツール、アプリ横断トラッキングは一切含まれていません（NSPrivacyTracking = false）。']
+          },
+          {
+            h: '5. お子様のプライバシー',
+            p: ['13 歳未満のお子様を含むすべてのユーザーから個人情報を収集しません。']
+          },
+          {
+            h: '6. 健康・運動に関する免責事項',
+            p: ['アプリ内のフォーム解説および変化の目安は一般的なフィットネス情報であり、医療助言ではありません。体調不良や既往症がある場合は専門医へご相談ください。']
+          },
+          {
+            h: '7. 改定とお問い合わせ',
+            p: [
+              '今後、データ取り扱いに変更が生じる場合は本ページを更新します。',
+              'お問い合わせ：<a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a> · <a href="https://github.com/1401788197/plankcoach-site/issues" target="_blank" rel="noopener">GitHub Issues</a>'
+            ]
+          }
+        ]
+      },
+      'ko': {
+        docTitle: '개인정보 처리방침 · PlankCoach',
+        brand: 'PlankCoach',
+        title: '개인정보 처리방침',
+        meta: '앱 이름: PlankCoach · 개발자: Shengjie Zhang · 시행 및 최종 업데이트: 2026-12-24',
+        summary: '핵심 약속: PlankCoach는 100% 기기 내 오프라인으로 동작하는 iOS 플랭크 코칭 앱입니다. 서버, 계정 시스템, 광고·분석·추적 SDK를 사용하지 않으며, 개인정보나 건강 데이터를 수집·전송·공유·판매하지 않습니다.',
+        linkHome: '← 홈으로',
+        linkSupport: '지원 및 FAQ',
+        footer: '© 2026 Shengjie Zhang · PlankCoach',
+        sections: [
+          {
+            h: '1. 수집하는 데이터',
+            p: ['수집하는 데이터가 없습니다. 본 앱은 개발자나 제3자에게 네트워크 요청을 보내지 않으며 이름, 이메일, 기기 식별자(IDFA/IDFV), 위치, 건강 데이터, 충돌 로그 또는 사용 통계를 수집하지 않습니다.']
+          },
+          {
+            h: '2. 로컬 저장 및 삭제',
+            ul: [
+              '<strong>저장 항목:</strong> 플랭크 운동 시간, 최고 기록, 연속 달성 일수, 보호 실드, 경험치/레벨, 배지, 알림 설정.',
+              '<strong>저장 위치:</strong> 기기 내부 샌드박스(<code>Documents</code> 및 <code>UserDefaults</code> / App Group)에만 저장되며 앱·다이나믹 아일랜드·위젯 표시에만 사용됩니다.',
+              '<strong>삭제 방법:</strong> 앱을 삭제하면 모든 로컬 데이터가 iOS에 의해 즉시 삭제됩니다. 클라우드 백업은 존재하지 않습니다.'
+            ]
+          },
+          {
+            h: '3. 시스템 권한 안내(모두 선택 사항)',
+            ul: [
+              '<strong>알림:</strong> 설정한 시간에 로컬 운동 알림을 보내기 위해 사용하며, 당일 목표 달성 시 남은 알림을 자동 취소합니다.',
+              '<strong>사진 저장(NSPhotoLibraryAddUsageDescription):</strong> 사용자가 직접 포스터 저장 버튼을 눌렀을 때만 사진 보관함에 저장합니다.',
+              '<strong>사진 선택(NSPhotoLibraryUsageDescription / PhotosPicker):</strong> 사진 스티커 배경을 선택할 때 기기 내부에서만 합성하며 외부로 전송되지 않습니다.',
+              '<strong>실시간 활동 및 위젯:</strong> 다이나믹 아일랜드와 잠금·홈 화면에 로컬 진행 상태를 표시하기 위해 사용합니다.',
+              '<strong>음성 코치(AVSpeechSynthesizer):</strong> iOS 내장 오프라인 음성 엔진만 사용하며 마이크 권한이나 녹음 기능을 사용하지 않습니다.'
+            ]
+          },
+          {
+            h: '4. 제3자 서비스 및 추적 안내',
+            p: ['제3자 SDK, 광고, 분석 도구 또는 앱 간 추적 기능을 전혀 포함하지 않습니다(NSPrivacyTracking = false).']
+          },
+          {
+            h: '5. 아동 개인정보 보호',
+            p: ['만 13세 미만 아동을 포함한 모든 사용자의 개인정보를 수집하지 않습니다.']
+          },
+          {
+            h: '6. 건강 및 운동 면책 안내',
+            p: ['앱 내 자세 가이드와 신체 적응 단계는 일반적인 운동 참고 정보이며 의학적 조언이 아닙니다. 통증이나 질환이 있는 경우 전문가와 상담하세요.']
+          },
+          {
+            h: '7. 정책 변경 및 문의',
+            p: [
+              '향후 데이터 처리 방식이 변경되는 경우 본 페이지를 통해 시행일과 함께 안내합니다.',
+              '문의 이메일: <a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a> · <a href="https://github.com/1401788197/plankcoach-site/issues" target="_blank" rel="noopener">GitHub Issues</a>'
+            ]
+          }
+        ]
+      }
+    };
+
+    function detectLang() {
+      const p = new URLSearchParams(location.search).get('lang');
+      if (p && PRIVACY[p]) return p;
+      const saved = localStorage.getItem('pc_site_lang');
+      if (saved && PRIVACY[saved]) return saved;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('zh-hant') || nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-mo')) return 'zh-Hant';
+      if (nav.startsWith('zh')) return 'zh-Hans';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('ko')) return 'ko';
+      return 'en';
+    }
+
+    function render(lang) {
+      const t = PRIVACY[lang] || PRIVACY.en;
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      localStorage.setItem('pc_site_lang', lang);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const q = '?lang=' + encodeURIComponent(lang);
+      document.getElementById('brand-link').href = 'index.html' + q;
+      document.getElementById('link-home').href = 'index.html' + q;
+      document.getElementById('link-support').href = 'support.html' + q;
+
+      document.getElementById('brand-name').textContent = t.brand;
+      document.getElementById('page-title').textContent = t.title;
+      document.getElementById('page-meta').textContent = t.meta;
+      document.getElementById('page-summary').textContent = t.summary;
+      document.getElementById('link-home').textContent = t.linkHome;
+      document.getElementById('link-support').textContent = t.linkSupport;
+      document.getElementById('footer-copy').textContent = t.footer;
+
+      const wrap = document.getElementById('sections');
+      wrap.innerHTML = t.sections.map(s => {
+        let body = '';
+        if (s.p) body += s.p.map(x => `<p>${x}</p>`).join('');
+        if (s.ul) body += '<ul>' + s.ul.map(x => `<li>${x}</li>`).join('') + '</ul>';
+        return `<section class="section"><h2>${s.h}</h2>${body}</section>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        history.replaceState(null, '', '?lang=' + encodeURIComponent(lang));
+        render(lang);
+      });
+    });
+
+    render(detectLang());
+  </script>
+</body>
+</html>
