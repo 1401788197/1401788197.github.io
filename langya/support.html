@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support & FAQ · 狼牙 (VoxWolf)</title>
+  <meta name="description" content="Action Button setup guide, Lock Screen controls, troubleshooting, and technical support for VoxWolf (狼牙) iOS App." />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <style>
+    :root {
+      --bg: #07080E;
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #F8FAFC;
+      --text-secondary: rgba(235, 241, 255, 0.76);
+      --text-tertiary: rgba(235, 241, 255, 0.48);
+      --amber: #FF6B2C;
+      --gold: #FFB53D;
+      --cyan: #38BDF8;
+      --warm-pearl: #FFE2C8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    body {
+      background-image:
+        radial-gradient(600px 380px at 12% 0%, rgba(255, 107, 44, 0.22), transparent 65%),
+        radial-gradient(520px 340px at 88% 4%, rgba(56, 189, 248, 0.14), transparent 62%);
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--amber), var(--gold));
+      color: #07080E; border-color: transparent;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(255, 107, 44, 0.14), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(255, 181, 61, 0.28);
+      border-radius: 22px; padding: 24px; margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px;
+      background: linear-gradient(135deg, #FFFFFF, var(--warm-pearl) 65%, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle { color: var(--text-secondary); font-size: 15px; margin-bottom: 18px; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 12px;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--gold));
+      color: #07080E;
+    }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 20px; margin-bottom: 12px;
+    }
+    .faq-item h2 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .faq-item p, .faq-item li { font-size: 14px; color: var(--text-secondary); }
+    .faq-item ol, .faq-item ul { padding-left: 20px; margin-top: 6px; }
+    .faq-item li { margin-bottom: 4px; }
+    .section-label { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold); text-transform: uppercase; margin: 26px 0 12px; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; color: var(--text-tertiary); }
+    .nav-links { display: flex; gap: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" id="brand-link" href="index.html">
+        <img src="app-icon.png" alt="VoxWolf Icon" />
+        <span id="brand-name">狼牙 · VoxWolf</span>
+      </a>
+      <nav class="lang-bar" aria-label="Language">
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-card">
+        <h1 id="page-title"></h1>
+        <p class="subtitle" id="page-subtitle"></p>
+        <div class="contact-row">
+          <a class="btn btn-primary" href="mailto:shengjie1875@163.com" id="btn-email"></a>
+          <a class="btn btn-secondary" href="https://github.com/1401788197/langya-site/issues" target="_blank" rel="noopener" id="btn-issues"></a>
+        </div>
+      </section>
+
+      <div class="section-label" id="faq-label"></div>
+      <div id="faqs"></div>
+    </main>
+
+    <footer class="nav-footer">
+      <span id="footer-copy"></span>
+      <div class="nav-links">
+        <a id="link-home" href="index.html"></a>
+        <a id="link-privacy" href="privacy.html"></a>
+        <a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SUPPORT = {
+      'zh-Hans': {
+        docTitle: '技术支持与绑定教程 · 狼牙 (VoxWolf)',
+        brand: '狼牙 · VoxWolf',
+        title: '技术支持与帮助中心',
+        subtitle: '狼牙（VoxWolf）完全免费、无广告且无内购。遇到使用疑问、功能建议或 Bug 反馈，欢迎发送邮件或提交 GitHub Issue，我们通常会在 2 个工作日内回复。',
+        btnEmail: '发送邮件：shengjie1875@163.com',
+        btnIssues: 'GitHub 问题反馈',
+        faqLabel: '硬件绑定指南与常见问题（FAQ）',
+        linkHome: '← 返回主页',
+        linkPrivacy: '隐私政策',
+        footer: '© 2026 Shengjie Zhang · 狼牙 (VoxWolf)',
+        faqs: [
+          {
+            q: '1. 如何把「狼牙语音指令」绑定到 iPhone 左侧操作按钮？',
+            p: '支持 iPhone 15 Pro 及 iPhone 16 / 17 全系带操作按钮机型，仅需 20 秒一次性设置：',
+            ol: [
+              '先打开一次「狼牙」App，允许麦克风、语音识别与通知权限；',
+              '打开 iOS 系统「设置 → 操作按钮」，左右滑动切换到「快捷指令」；',
+              '点击选择快捷指令，搜索并选中【狼牙语音指令】。此后在锁屏或任意界面长按操作按钮即可直接弹出灵动岛收音！'
+            ]
+          },
+          {
+            q: '2. 我的 iPhone 没有操作按钮，或者不想占用静音键怎么办？',
+            p: '提供三种同样好用的免解锁/快捷唤起方式：',
+            ol: [
+              '锁屏底部快捷按钮（iOS 18+）：长按锁屏壁纸点击「自定义 → 锁定屏幕」，点掉右下角相机或手电筒，搜索添加【狼牙语音】控制按钮；',
+              '控制中心一键收音：从屏幕右上角下拉控制中心，长按空白处添加【狼牙语音】控制组件；',
+              '轻点背面（全机型支持）：前往系统「设置 → 辅助功能 → 触控 → 轻点背面 → 轻点两下/三下」，勾选【狼牙语音指令】。'
+            ]
+          },
+          {
+            q: '3. 三大内置特工怎么唤醒？说错成同音词也能识别吗？',
+            p: '在句首直接喊出代号即可自动路由（不喊代号默认由首位特工「狼牙」接管）：',
+            ol: [
+              '🐺 狼牙（同音词：蓝牙、琅琊、Fang、Wolf）：专管准点会议与提醒，例如“狼牙，晚上 8 点开产品评审会”；',
+              '🐾 野狼（同音词：夜郎、叶朗、Shadow）：专管艾宾浩斯 4 轮间隔复习，例如“野狼，记一下复习 Swift 6 并发隔离规则”；',
+              '🦅 猎鹰（同音词：列赢、烈鹰、Falcon）：专管突发灵感与购物清单，不说时间时自动安静归入收集箱，不弹闹钟打扰。',
+              '您也可以在「特工小队」页免费无限创建自定义特工，并补充自己口音的同音词。'
+            ]
+          },
+          {
+            q: '4. 灵动岛实时倒计时是怎么工作的？没有灵动岛的机型能用吗？',
+            p: '开启「8 小时内近期任务自动驻留灵动岛倒计时」后，创建 8 小时内的日程会在语音确认后无缝转为系统级零耗电倒计时，您也可在任意任务卡片点击「钉上灵动岛」。没有灵动岛的机型会自动适配为「锁屏实时活动卡片 + 桌面/锁屏行动雷达小组件 + 准点与 +5m/+15m 追提醒本地通知」，体验完整无缺。'
+          },
+          {
+            q: '5. 如何切换英文/日文/韩文界面，或在英文界面下继续说中文？',
+            p: '打开底部「指挥部 → 多语言与语音引擎」，即可分别设置「界面语言」与「语音识别语言」。例如您可以将界面设为 English，同时将语音识别固定为「中文（普通话）」。'
+          },
+          {
+            q: '6. 我的原声录音和任务数据保存在哪里？如何清理？',
+            p: '本应用 100% 纯本地离线运行，无云端服务器或账号体系。所有任务与原声录音仅保存在您当前 iPhone 的本地沙盒中。您可在「指挥部 → 本地存储与数据管理」随时查看录音体积、仅清理录音缓存或清空全部数据；卸载 App 后系统也会立即彻底清除所有数据。'
+          }
+        ]
+      },
+      'zh-Hant': {
+        docTitle: '技術支援與綁定教學 · 狼牙 (VoxWolf)',
+        brand: '狼牙 · VoxWolf',
+        title: '技術支援與說明中心',
+        subtitle: '狼牙（VoxWolf）完全免費、無廣告且無內購。若有使用疑問、功能建議或 Bug 回報，歡迎寄信或提交 GitHub Issue，我們通常會在 2 個工作天內回覆。',
+        btnEmail: '寄信至：shengjie1875@163.com',
+        btnIssues: 'GitHub 問題回報',
+        faqLabel: '硬體綁定教學與常見問題（FAQ）',
+        linkHome: '← 返回首頁',
+        linkPrivacy: '隱私權政策',
+        footer: '© 2026 Shengjie Zhang · 狼牙 (VoxWolf)',
+        faqs: [
+          {
+            q: '1. 如何將「狼牙語音指令」綁定至 iPhone 動作按鈕？',
+            p: '只需一次性設定 20 秒即可免解鎖盲按收音：',
+            ol: [
+              '先開啟一次「狼牙」App 並授予麥克風、語音辨識與通知權限；',
+              '前往 iOS「設定 → 動作按鈕」，切換至「捷徑」；',
+              '搜尋並選擇【狼牙語音指令】，此後長按動作按鈕即可直接喚醒動態島收音。'
+            ]
+          },
+          {
+            q: '2. 沒有動作按鈕的機型如何免解鎖快速喚起？',
+            p: '長按鎖定畫面點擊「自訂」，可將底部按鈕替換為【狼牙語音】；或於「控制中心」加入控制按鈕，亦可前往「設定 → 輔助使用 → 觸控 → 輕點背面」綁定。'
+          },
+          {
+            q: '3. 三大特工如何分流？',
+            p: '句首喊「狼牙」（同音：藍牙）負責準點提醒與動態島倒數；喊「野狼」（同音：夜郎）負責艾賓浩斯 4 輪記憶閃卡；喊「獵鷹」負責無鬧鐘干擾的靈感收集箱。'
+          },
+          {
+            q: '4. 沒有動態島的 iPhone 可以使用嗎？',
+            p: '完全可以。系統會自動切換為「鎖定畫面即時動態 + 主畫面／鎖定畫面雷達小工具 + 本機準點與追提醒通知」。'
+          },
+          {
+            q: '5. 資料儲存在哪裡？',
+            p: '100% 儲存於您 iPhone 本機安全沙盒中，無雲端伺服器。您可在「指揮部」隨時清理錄音快取或重置資料。'
+          }
+        ]
+      },
+      'en': {
+        docTitle: 'Support & Setup Guide · VoxWolf',
+        brand: 'VoxWolf',
+        title: 'Support & Help Center',
+        subtitle: 'VoxWolf is 100% free with zero ads or in-app purchases. Have questions, feature ideas, or bug reports? Email us or open a GitHub Issue—we typically reply within 2 business days.',
+        btnEmail: 'Email: shengjie1875@163.com',
+        btnIssues: 'GitHub Issues',
+        faqLabel: 'Setup Guide & Frequently Asked Questions',
+        linkHome: '← Home',
+        linkPrivacy: 'Privacy Policy',
+        footer: '© 2026 Shengjie Zhang · VoxWolf',
+        faqs: [
+          {
+            q: '1. How do I bind VoxWolf to the iPhone Action Button?',
+            p: 'On iPhone 15 Pro and iPhone 16 / 17 models, set it up once in 20 seconds:',
+            ol: [
+              'Open VoxWolf once and grant Microphone, Speech Recognition, and Notification permissions;',
+              'Open iOS Settings → Action Button and swipe to Shortcut;',
+              'Choose a Shortcut and select "VoxWolf Voice Command". Now long-press the Action Button anytime—even while locked—to speak straight onto Dynamic Island!'
+            ]
+          },
+          {
+            q: '2. What if my iPhone does not have an Action Button?',
+            p: 'You have three fast alternatives on iOS 18+:',
+            ol: [
+              'Lock Screen Bottom Button: Long-press your Lock Screen → Customize → Lock Screen, swap a bottom control for "VoxWolf Voice";',
+              'Control Center: Swipe down Control Center and add the "VoxWolf Voice" control button;',
+              'Back Tap: Go to iOS Settings → Accessibility → Touch → Back Tap → Double/Triple Tap and select "VoxWolf Voice Command".'
+            ]
+          },
+          {
+            q: '3. How do the 3 built-in voice agents work?',
+            p: 'Speak an agent code name at the beginning of your command (if omitted, Fang handles it by default):',
+            ol: [
+              '🐺 Fang (or "Wolf"): Timed reminders & meetings with automatic Dynamic Island countdown within 8h and +5m/+15m missed-alert follow-ups;',
+              '🐾 Shadow (or "Scout"): Ebbinghaus 4-stage spaced-repetition memory coach (Tonight → +1d → +3d → +7d) with active-recall flashcards and voice replay;',
+              '🦅 Falcon (or "Hawk"): Silent Quick Inbox for ideas and shopping lists when no time is mentioned—schedule an alarm anytime later.'
+            ]
+          },
+          {
+            q: '4. Does VoxWolf work on iPhones without Dynamic Island?',
+            p: 'Yes! On iPhones without Dynamic Island, VoxWolf automatically presents Lock Screen Live Activities, Home & Lock Screen Mission Radar widgets, and Time Sensitive local notifications with Done / +10m quick actions.'
+          },
+          {
+            q: '5. Can I speak one language while keeping the UI in another?',
+            p: 'Yes. Go to Command → Language & Speech Engine to configure App Language and Voice Recognition independently (e.g., English UI with Mandarin, Japanese, or Korean speech recognition).'
+          },
+          {
+            q: '6. Where are my voice recordings stored?',
+            p: '100% locally inside your iPhone app sandbox. There is no cloud server or user account. You can clear voice clip files or reset all data anytime under Command → Local Storage & Data Control.'
+          }
+        ]
+      },
+      'ja': {
+        docTitle: 'サポート＆設定ガイド · VoxWolf',
+        brand: 'VoxWolf',
+        title: 'サポート・ヘルプセンター',
+        subtitle: 'VoxWolf は完全無料・広告なし・課金なしのオフラインアプリです。ご質問や不具合のご報告はメールまたは GitHub Issues までお気軽にご連絡ください（通常 2 営業日以内に返信）。',
+        btnEmail: 'メール：shengjie1875@163.com',
+        btnIssues: 'GitHub Issues',
+        faqLabel: '設定ガイド＆よくある質問（FAQ）',
+        linkHome: '← ホームに戻る',
+        linkPrivacy: 'プライバシーポリシー',
+        footer: '© 2026 Shengjie Zhang · VoxWolf',
+        faqs: [
+          {
+            q: '1. アクションボタンへの割り当て方法は？',
+            p: 'わずか20秒の設定でロック画面から直接録音できます：',
+            ol: [
+              '最初に一度「VoxWolf」を開き、マイク・音声認識・通知を許可します；',
+              'iOSの「設定 → アクションボタン → ショートカット」を開きます；',
+              '【VoxWolf 音声コマンド】を選択すれば完了です。'
+            ]
+          },
+          {
+            q: '2. アクションボタンがない iPhone でも使えますか？',
+            p: 'はい。ロック画面長押し→「カスタマイズ」で下部ボタンを【VoxWolf音声】に置き換えるか、コントロールセンターや「設定 → アクセシビリティ → タッチ → 背面タップ」からワンタップ起動できます。'
+          },
+          {
+            q: '3. 3人のエージェントの使い分けは？',
+            p: '文頭で「ウルフ」（定刻通知＆カウントダウン）、「シャドウ」（忘却曲線4段階の暗記カード）、「ファルコン」（アラームなしのひらめき受信箱）と呼ぶだけで自動振り分けされます。'
+          },
+          {
+            q: '4. 録音音声やデータはどこに保存されますか？',
+            p: 'すべてお使いの iPhone 端末内にのみ保存され、外部サーバーへ送信されることは一切ありません。「コマンド」タブからいつでも録音キャッシュの削除や初期化が可能です。'
+          }
+        ]
+      },
+      'ko': {
+        docTitle: '기술 지원 및 설정 가이드 · VoxWolf',
+        brand: 'VoxWolf',
+        title: '지원 및 고객 센터',
+        subtitle: 'VoxWolf는 광고나 인앱 결제가 없는 100% 무료 오프라인 앱입니다. 문의 사항이나 버그 제보는 이메일 또는 GitHub Issues로 보내 주시면 영업일 기준 2일 이내에 답변드립니다.',
+        btnEmail: '이메일: shengjie1875@163.com',
+        btnIssues: 'GitHub Issues',
+        faqLabel: '연결 가이드 및 자주 묻는 질문 (FAQ)',
+        linkHome: '← 홈으로',
+        linkPrivacy: '개인정보 처리방침',
+        footer: '© 2026 Shengjie Zhang · VoxWolf',
+        faqs: [
+          {
+            q: '1. iPhone 액션 버튼에 어떻게 연결하나요?',
+            p: '20초만 투자해 한 번 설정하면 잠금 해제 없이 바로 녹음할 수 있습니다:',
+            ol: [
+              'VoxWolf 앱을 한 번 열어 마이크, 음성 인식, 알림 권한을 허용합니다;',
+              'iOS 「설정 → 액션 버튼 → 단축어」로 이동합니다;',
+              '【VoxWolf 음성 명령】을 선택하면 언제든 길게 눌러 즉시 녹음됩니다.'
+            ]
+          },
+          {
+            q: '2. 액션 버튼이 없는 iPhone에서는 어떻게 쓰나요?',
+            p: '잠금 화면을 길게 눌러 하단 버튼을 【VoxWolf 음성】으로 교체하거나, 제어 센터 버튼 또는 「설정 → 손쉬운 사용 → 터치 → 뒷면 탭」에 연결하여 동일하게 사용할 수 있습니다.'
+          },
+          {
+            q: '3. 3명의 에이전트는 어떻게 호출하나요?',
+            p: '문장 첫머리에 「울프」(정각 알림 & 아일랜드 카운트다운), 「섀도우」(에빙하우스 4단계 복습 카드), 「팔콘」(알람 없는 아이디어 수신함)을 부르면 로컬에서 즉시 자동 분류됩니다.'
+          },
+          {
+            q: '4. 녹음 파일과 일정 데이터는 어디에 저장되나요?',
+            p: '100% 내 iPhone 로컬 샌드박스에만 보관되며 외부 서버로 전송되지 않습니다. 「커맨드」 탭에서 언제든 음성 캐시 정리나 전체 초기화를 실행할 수 있습니다.'
+          }
+        ]
+      }
+    };
+
+    function detectLang() {
+      const p = new URLSearchParams(location.search).get('lang');
+      if (p && SUPPORT[p]) return p;
+      const saved = localStorage.getItem('ly_site_lang');
+      if (saved && SUPPORT[saved]) return saved;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('zh-hant') || nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-mo')) return 'zh-Hant';
+      if (nav.startsWith('zh')) return 'zh-Hans';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('ko')) return 'ko';
+      return 'en';
+    }
+
+    function render(lang) {
+      const t = SUPPORT[lang] || SUPPORT.en;
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      localStorage.setItem('ly_site_lang', lang);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const q = '?lang=' + encodeURIComponent(lang);
+      document.getElementById('brand-link').href = 'index.html' + q;
+      document.getElementById('link-home').href = 'index.html' + q;
+      document.getElementById('link-privacy').href = 'privacy.html' + q;
+
+      document.getElementById('brand-name').textContent = t.brand;
+      document.getElementById('page-title').textContent = t.title;
+      document.getElementById('page-subtitle').textContent = t.subtitle;
+      document.getElementById('btn-email').textContent = t.btnEmail;
+      document.getElementById('btn-issues').textContent = t.btnIssues;
+      document.getElementById('faq-label').textContent = t.faqLabel;
+      document.getElementById('link-home').textContent = t.linkHome;
+      document.getElementById('link-privacy').textContent = t.linkPrivacy;
+      document.getElementById('footer-copy').textContent = t.footer;
+
+      const wrap = document.getElementById('faqs');
+      wrap.innerHTML = t.faqs.map(f => {
+        const list = f.ol ? '<ol>' + f.ol.map(i => `<li>${i}</li>`).join('') + '</ol>' : '';
+        return `<article class="faq-item"><h2>${f.q}</h2><p>${f.p}</p>${list}</article>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        history.replaceState(null, '', '?lang=' + encodeURIComponent(lang));
+        render(lang);
+      });
+    });
+
+    render(detectLang());
+  </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>狼牙 · VoxWolf — 操作按钮语音提醒、多特工分流与灵动岛倒计时</title>
+  <meta name="description" content="100% 免费、零广告、零内购、纯本地离线运行的 iOS 语音提醒与记忆复习特工。锁屏按下操作按钮直接开口点名，灵动岛实时倒计时盯防与艾宾浩斯间隔闪卡。" />
+  <meta property="og:title" content="狼牙 · VoxWolf — 长在 iPhone 操作按钮上的纯本地语音特工" />
+  <meta property="og:description" content="100% 免费 · 零广告 · 免解锁盲按收音 · 三大特工同音纠偏分流 · 灵动岛实时倒计时 · 艾宾浩斯记忆闪卡" />
+  <meta property="og:image" content="app-icon.png" />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <style>
+    :root {
+      --bg: #07080E;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-hover: rgba(255, 255, 255, 0.095);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #F8FAFC;
+      --text-secondary: rgba(235, 241, 255, 0.74);
+      --text-tertiary: rgba(235, 241, 255, 0.48);
+      --amber: #FF6B2C;
+      --gold: #FFB53D;
+      --cyan: #38BDF8;
+      --mint: #10B981;
+      --warm-pearl: #FFE2C8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
+      min-height: 100%;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background-image:
+        radial-gradient(640px 420px at 14% 0%, rgba(255, 107, 44, 0.24), transparent 65%),
+        radial-gradient(560px 380px at 88% 8%, rgba(56, 189, 248, 0.16), transparent 62%),
+        radial-gradient(700px 480px at 50% 100%, rgba(255, 181, 61, 0.10), transparent 68%);
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 38px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 16px; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border); }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--amber), var(--gold));
+      color: #07080E; border-color: transparent;
+    }
+    .hero { text-align: center; padding: 14px 0 34px; }
+    .hero-icon {
+      width: 118px; height: 118px; border-radius: 27px;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 22px 54px rgba(255, 107, 44, 0.34), 0 0 0 1px rgba(56, 189, 248, 0.18);
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block; padding: 5px 15px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.04em; color: var(--mint); background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.30); margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 6vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.18;
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--warm-pearl) 55%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 14px;
+    }
+    .subtitle { max-width: 630px; margin: 0 auto 26px; color: var(--text-secondary); font-size: 16px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 14px 24px; border-radius: 15px; font-size: 15px; font-weight: 800;
+      text-decoration: none; transition: transform 0.16s ease, opacity 0.16s ease, background 0.16s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--gold));
+      color: #07080E; box-shadow: 0 14px 34px rgba(255, 107, 44, 0.38);
+    }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border); font-size: 14px; font-weight: 700; padding: 14px 20px;
+    }
+    .btn-secondary:hover { background: var(--surface-hover); }
+    .trust-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 36px; }
+    .pill { font-size: 12px; color: var(--warm-pearl); background: rgba(255, 226, 200, 0.08); border: 1px solid rgba(255, 226, 200, 0.18); padding: 4px 12px; border-radius: 999px; }
+    .section-title { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .card .tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; margin-bottom: 10px; }
+    .tag-amber { color: var(--amber); background: rgba(255, 107, 44, 0.15); border: 1px solid rgba(255, 107, 44, 0.3); }
+    .tag-cyan { color: var(--cyan); background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .tag-mint { color: var(--mint); background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+    .card p { font-size: 14px; color: var(--text-secondary); }
+    .nav-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+    .nav-card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px 22px;
+      transition: all 0.18s ease;
+    }
+    .nav-card:hover { background: var(--surface-hover); border-color: rgba(255, 181, 61, 0.45); transform: translateY(-1px); }
+    .nav-card .title { font-size: 16px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+    .nav-card .desc { font-size: 13px; color: var(--text-secondary); }
+    footer { text-align: center; margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-tertiary); font-size: 13px; }
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="index.html" id="brand-link">
+        <img src="app-icon.png" alt="VoxWolf Icon" />
+        <span id="brand-name">狼牙 · VoxWolf</span>
+      </a>
+      <nav class="lang-bar" aria-label="Language">
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img class="hero-icon" src="app-icon.png" alt="LangYa VoxWolf Icon" />
+        <div><span class="badge" id="hero-badge"></span></div>
+        <h1 id="hero-title"></h1>
+        <p class="subtitle" id="hero-subtitle"></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" id="btn-support" href="support.html"></a>
+          <a class="btn btn-secondary" id="btn-privacy" href="privacy.html"></a>
+          <a class="btn btn-secondary" href="https://zsjie.top" target="_blank" rel="noopener" id="btn-hub"></a>
+        </div>
+        <div class="trust-pills" id="trust-pills"></div>
+      </section>
+
+      <div class="section-title" id="squad-heading"></div>
+      <section class="grid" id="squad-cards"></section>
+
+      <div class="section-title" id="features-heading"></div>
+      <section class="grid" id="features"></section>
+
+      <section class="nav-cards">
+        <a class="nav-card" id="card-support" href="support.html">
+          <div class="title" id="card-support-title"></div>
+          <div class="desc" id="card-support-desc"></div>
+        </a>
+        <a class="nav-card" id="card-privacy" href="privacy.html">
+          <div class="title" id="card-privacy-title"></div>
+          <div class="desc" id="card-privacy-desc"></div>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p id="footer-copy"></p>
+      <p style="margin-top:6px;">
+        <a href="https://zsjie.top" target="_blank" rel="noopener">zsjie.top</a> ·
+        <a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a> ·
+        <a href="privacy.html" id="foot-privacy"></a> ·
+        <a href="support.html" id="foot-support"></a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const DATA = {
+      'zh-Hans': {
+        pageTitle: '狼牙 (VoxWolf) — 操作按钮免解锁语音提醒、多特工分流与灵动岛倒计时',
+        brand: '狼牙 · VoxWolf',
+        badge: '100% 免费 · 零广告 · 零内购付费墙 · 纯端侧本地隐私',
+        title: '锁屏按下开口，三大特工准点霸岛',
+        subtitle: '长在 iPhone 操作按钮与锁屏上的纯本地语音管家。免解锁 1 秒盲录、同音词自动纠偏分流、8 小时内灵动岛零耗电倒计时、艾宾浩斯 4 轮记忆闪卡与原声回听。',
+        btnSupport: '绑定指南与技术支持',
+        btnPrivacy: '隐私政策',
+        btnHub: '开发者作品集',
+        pills: ['完全免费无内购', '免注册纯离线', 'iOS 18+ 操作按钮 & 锁屏组件', '英/简/繁/日/韩 5 语种'],
+        squadHeading: '三大内置战术特工（支持无限新建自定义角色）',
+        squad: [
+          { tag: '🐺 狼牙 · 准点日程官', cls: 'tag-amber', t: '重要会议绝不漏看', d: '同音自动纠偏（“蓝牙/琅琊”→“狼牙”），8 小时内自动驻留灵动岛实时倒计时，到点 Time Sensitive 响铃 + 未处理 5m/15m 追提醒。' },
+          { tag: '🐾 野狼 · 记忆复习官', cls: 'tag-cyan', t: '艾宾浩斯 4 轮闪卡自测', d: '开口录下知识点，自动按「当晚 → 次日 → 4天 → 7天」黄金周期排期，支持先回忆再翻卡核对原话与回放当时原声录音。' },
+          { tag: '🦅 猎鹰 · 闪念捕手', cls: 'tag-mint', t: '零打扰灵感与待办收集箱', d: '走路或开会时的突发灵感与购物清单，不说时间自动安静归入收集箱，不弹闹钟打扰，空闲时一键设定提醒时间。' }
+        ],
+        featuresHeading: '为什么用过就回不去',
+        features: [
+          { t: '免解锁 1 秒盲录 · 停顿即走', d: '支持绑定左侧「操作按钮」、锁屏底部快捷按钮或「轻点背面」。直接在灵动岛弹出声波收音，说完停顿 1.5 秒自动截断保存。' },
+          { t: '5 语种口语时间引擎 & 全机型小组件', d: '原生支持中、繁、英、日、韩口语相对时间、星期与钟点提取；配备桌面小号/中号雷达小组件与锁屏矩形小组件，无灵动岛机型同样满血好用。' },
+          { t: '100% 本地沙盒 · 零服务器零追踪', d: '所有语音原声切片与任务 100% 存储在您 iPhone 本地安全容器中，飞行模式离线可用，App Store 隐私标签「未收集任何数据」。' }
+        ],
+        cardSupportTitle: '操作按钮绑定教程 & 常见问题 →',
+        cardSupportDesc: '30 秒完成操作按钮/锁屏按钮配置、唤醒词技巧与开发者直联邮箱。',
+        cardPrivacyTitle: '纯本地隐私政策声明 →',
+        cardPrivacyDesc: '了解本地存储、麦克风/端侧语音识别权限用途与零数据收集承诺（5 语种）。',
+        footPrivacy: '隐私政策',
+        footSupport: '技术支持',
+        footer: '© 2026 Shengjie Zhang · 狼牙 (VoxWolf)'
+      },
+      'zh-Hant': {
+        pageTitle: '狼牙 (VoxWolf) — 動作按鈕免解鎖語音提醒、多特工分流與動態島倒數計時',
+        brand: '狼牙 · VoxWolf',
+        badge: '100% 免費 · 零廣告 · 零內購訂閱 · 純本機離線隱私',
+        title: '免解鎖按下開口，三大特工準點守島',
+        subtitle: '長在 iPhone 動作按鈕與鎖定畫面上的純本機語音管家。免解鎖 1 秒盲錄、同音詞自動糾偏分流、8 小時內動態島零耗電倒數、艾賓浩斯 4 輪記憶閃卡與原聲回放。',
+        btnSupport: '綁定教學與技術支援',
+        btnPrivacy: '隱私權政策',
+        btnHub: '開發者主頁',
+        pills: ['永久免費無內購', '免註冊純離線', '支援動作按鈕與桌面小工具', '英/簡/繁/日/韓 5 語種'],
+        squadHeading: '三大內建戰術特工（免費支援無限自訂特工）',
+        squad: [
+          { tag: '🐺 狼牙 · 準點行程官', cls: 'tag-amber', t: '重要會議絕不漏接', d: '同音自動糾偏（「藍牙」→「狼牙」），8 小時內自動駐留動態島即時倒數，到點強提醒並支援 +5m/+15m 追提醒。' },
+          { tag: '🐾 野狼 · 記憶複習官', cls: 'tag-cyan', t: '艾賓浩斯 4 輪閃卡自測', d: '隨口錄下知識點，自動按「當晚 → 次日 → 4天 → 7天」排程抽查，支援主動回憶翻卡與原聲錄音回聽。' },
+          { tag: '🦅 獵鷹 · 閃念捕手', cls: 'tag-mint', t: '零打擾靈感與清單收集箱', d: '通勤或會議中的突發靈感，未提時間時自動安靜歸入收集箱，不彈鬧鐘打擾，隨時一鍵轉為定時提醒。' }
+        ],
+        featuresHeading: '核心體驗亮點',
+        features: [
+          { t: '鎖定畫面 1 秒盲錄 · 停頓自動儲存', d: '支援綁定「動作按鈕」、鎖定畫面底部控制按鈕或「輕點背面」。直接喚醒動態島收音，說完停頓 1.5 秒自動完成。' },
+          { t: '5 語種口語語義引擎 & 全機型小工具', d: '完整支援繁中、簡中、英、日、韓口語時間解析，並提供主畫面與鎖定畫面雷達小工具，全機型完整相容。' },
+          { t: '徹底本機隱私 · 零雲端上傳', d: '所有錄音切片與待辦資料僅保存在您的 iPhone 本機沙盒中，無伺服器、無帳號、零第三方追蹤 SDK。' }
+        ],
+        cardSupportTitle: '動作按鈕設定教學 & 常見問題 →',
+        cardSupportDesc: '快速完成硬體按鍵綁定、多特工喚醒技巧與問題排解。',
+        cardPrivacyTitle: '隱私權政策聲明 →',
+        cardPrivacyDesc: '了解本機儲存、麥克風／語音辨識權限說明與零資料蒐集承諾。',
+        footPrivacy: '隱私權政策',
+        footSupport: '技術支援',
+        footer: '© 2026 Shengjie Zhang · 狼牙 (VoxWolf)'
+      },
+      'en': {
+        pageTitle: 'VoxWolf — Action Button Voice Reminder, Dynamic Island Countdown & Spaced Memory',
+        brand: 'VoxWolf',
+        badge: '100% Free · Zero Ads · No Subscriptions · 100% On-Device Privacy',
+        title: 'Press. Speak. Guarded on Dynamic Island.',
+        subtitle: 'Turn your iPhone Action Button or Lock Screen into a 100% offline tactical voice squad. Instant wake-word routing, zero-drain Dynamic Island countdowns, and 4-stage Ebbinghaus voice flashcards.',
+        btnSupport: 'Setup Guide & FAQ',
+        btnPrivacy: 'Privacy Policy',
+        btnHub: 'More Apps',
+        pills: ['100% Free Forever', 'No Account or Cloud', 'iOS 18+ Action Button & Widgets', '5 Languages Supported'],
+        squadHeading: '3 Built-In Tactical Voice Agents (+ Unlimited Custom Agents)',
+        squad: [
+          { tag: '🐺 Fang · Timed Guard', cls: 'tag-amber', t: 'Never Miss a Critical Deadline', d: 'Fixes misheard wake words locally, pins a live countdown on Dynamic Island within 8h, and fires +5m/+15m follow-up alerts if missed.' },
+          { tag: '🐾 Shadow · Memory Coach', cls: 'tag-cyan', t: '4-Stage Spaced Repetition', d: 'Capture what you learned by voice and review on an Ebbinghaus curve (Tonight → +1d → +3d → +7d) with active-recall flashcards & audio replay.' },
+          { tag: '🦅 Falcon · Quick Catcher', cls: 'tag-mint', t: 'Silent Anytime Idea Inbox', d: 'Speak fleeting ideas or grocery items without a time—Falcon stores them quietly in your Inbox without setting an unwanted alarm.' }
+        ],
+        featuresHeading: 'Engineered for Instant Flow',
+        features: [
+          { t: ' Eyes-Free Lock Screen Capture', d: 'Bind to the Action Button, Lock Screen bottom control, or Back Tap. Speak right onto Dynamic Island and pause 1.5s to auto-save without unlocking.' },
+          { t: '5-Language Natural Time Engine', d: 'Parses spoken relative times, weekdays, and clock times in English, Chinese, Japanese, and Korean—paired with Home & Lock Screen radar widgets.' },
+          { t: 'Strict On-Device Sandbox Privacy', d: 'Zero servers, zero sign-ups, zero tracking SDKs. Original voice clips and tasks never leave your iPhone—works even in Airplane Mode.' }
+        ],
+        cardSupportTitle: 'Action Button Setup & Support FAQ →',
+        cardSupportDesc: 'Step-by-step button binding guide, troubleshooting, and direct developer email.',
+        cardPrivacyTitle: 'Privacy Policy →',
+        cardPrivacyDesc: 'Learn how 100% local storage, on-device speech recognition, and zero data collection work.',
+        footPrivacy: 'Privacy Policy',
+        footSupport: 'Support',
+        footer: '© 2026 Shengjie Zhang · VoxWolf'
+      },
+      'ja': {
+        pageTitle: 'VoxWolf — アクションボタン音声リマインダー＆Dynamic Islandカウントダウン',
+        brand: 'VoxWolf',
+        badge: '完全無料 · 広告ゼロ · 課金・サブスクなし · 100% オフライン',
+        title: 'ロック解除ゼロ。話すだけでDynamic Islandが予定を監視',
+        subtitle: 'iPhoneのアクションボタンやロック画面から1秒で録音。コードネーム自動振り分け、8時間以内のDynamic Islandカウントダウン、忘却曲線4段階の音声暗記カードを搭載。',
+        btnSupport: '設定ガイド＆FAQ',
+        btnPrivacy: 'プライバシーポリシー',
+        btnHub: '開発者ホーム',
+        pills: ['完全無料・課金なし', '登録不要・完全端末内', 'アクションボタン＆ウィジェット対応', '5言語対応'],
+        squadHeading: '3人の専門エージェント（カスタム追加も無制限・無料）',
+        squad: [
+          { tag: '🐺 ウルフ · 定刻監視', cls: 'tag-amber', t: '大切な会議や予定を見逃さない', d: '8時間以内の予定はDynamic Islandで省電力カウントダウン表示。未完了時は+5分/+15分の再通知で確実に知らせます。' },
+          { tag: '🐾 シャドウ · 記憶コーチ', cls: 'tag-cyan', t: 'エビングハウス4段階暗記カード', d: '学んだ知識を声で録音すると「当夜→翌日→4日後→7日後」に自動出題。録音した自分の声もワンタップで再生できます。' },
+          { tag: '🦅 ファルコン · ひらめき受信箱', cls: 'tag-mint', t: 'アラームなしの静かなToDo収集', d: '時刻を言わずに話したアイデアや買い物メモは自動的に受信箱へ格納。後からワンタップで通知時刻を設定できます。' }
+        ],
+        featuresHeading: '選ばれる理由',
+        features: [
+          { t: 'ロック画面から即録音・1.5秒無音で自動保存', d: 'アクションボタン、ロック画面下部コントロール、背面タップに対応。画面を開かず話して止まるだけで登録完了。' },
+          { t: '5言語の話し言葉時刻エンジン＆ウィジェット', d: '日本語・英語・中国語・韓国語の自然な時刻表現を端末内で高速解析。ホーム画面＆ロック画面ウィジェットも完備。' },
+          { t: '完全ローカルの安心プライバシー', d: 'サーバー通信ゼロ、アカウント不要、追跡SDKなし。録音音声と予定データはすべてiPhone内にのみ保存されます。' }
+        ],
+        cardSupportTitle: '使い方ガイド・よくある質問 →',
+        cardSupportDesc: 'アクションボタンの設定手順、トラブル解決、開発者へのお問い合わせ。',
+        cardPrivacyTitle: 'プライバシーポリシー →',
+        cardPrivacyDesc: '端末内保存、マイク・音声認識権限の目的、個人データ非収集ポリシー（5言語）。',
+        footPrivacy: 'プライバシーポリシー',
+        footSupport: 'サポート',
+        footer: '© 2026 Shengjie Zhang · VoxWolf'
+      },
+      'ko': {
+        pageTitle: 'VoxWolf — 액션 버튼 음성 리마인더 & 다이나믹 아일랜드 카운트다운',
+        brand: 'VoxWolf',
+        badge: '100% 무료 · 광고 없음 · 인앱 결제 없음 · 100% 기기 내 오프라인',
+        title: '잠금 해제 없이 말만 하세요. 다이나믹 아일랜드가 끝까지 챙깁니다',
+        subtitle: 'iPhone 액션 버튼과 잠금 화면에서 1초 만에 녹음하세요. 코드네임 자동 분류, 다이나믹 아일랜드 실시간 카운트다운, 에빙하우스 4단계 음성 복습 카드를 평생 무료로 제공합니다.',
+        btnSupport: '연결 가이드 및 FAQ',
+        btnPrivacy: '개인정보 처리방침',
+        btnHub: '개발자 홈',
+        pills: ['평생 100% 무료', '로그인 불필요·오프라인', '액션 버튼 & 위젯 완벽 지원', '5개 국어 지원'],
+        squadHeading: '3명의 전술 음성 에이전트 (무제한 커스텀 생성 무료)',
+        squad: [
+          { tag: '🐺 울프 · 정각 알림관', cls: 'tag-amber', t: '중요한 회의와 마감을 완벽 방어', d: '8시간 이내 일정은 다이나믹 아일랜드 실시간 카운트다운으로 고정되며, 놓쳤을 때 +5분/+15분 추가 알림을 보냅니다.' },
+          { tag: '🐾 섀도우 · 기억 코치', cls: 'tag-cyan', t: '에빙하우스 4단계 셀프 테스트', d: '공부한 내용을 음성으로 남기면 오늘 밤 → +1일 → +3일 → +7일 주기로 플래시카드 퀴즈와 원본 음성 다시 듣기를 제공합니다.' },
+          { tag: '🦅 팔콘 · 아이디어 포착', cls: 'tag-mint', t: '알람 방해 없는 조용한 수신함', d: '시간을 말하지 않은 아이디어나 장보기 메모는 알람 없이 수신함에 보관되며 언제든 원탭으로 알림을 예약할 수 있습니다.' }
+        ],
+        featuresHeading: '핵심 기능 하이라이트',
+        features: [
+          { t: '잠금 화면 즉시 녹음 · 1.5초 멈추면 자동 완료', d: '액션 버튼, 잠금 화면 하단 컨트롤, 뒷면 탭을 모두 지원합니다. 화면을 열지 않고 말한 뒤 멈추면 즉시 저장됩니다.' },
+          { t: '5개 국어 구어체 시간 엔진 & 레이더 위젯', d: '한국어, 영어, 중국어, 일본어 자연어 시간 표현을 로컬에서 즉시 추출하며 홈 및 잠금 화면 레이더 위젯을 지원합니다.' },
+          { t: '완벽한 기기 내 개인정보 보호', d: '서버 전송 없음, 회원가입 없음, 추적 SDK 제로. 모든 원본 음성 클립과 일정은 오직 iPhone 내부에만 보관됩니다.' }
+        ],
+        cardSupportTitle: '액션 버튼 설정 가이드 및 FAQ →',
+        cardSupportDesc: '하드웨어 버튼 연결 방법, 자주 묻는 질문 및 개발자 직접 문의.',
+        cardPrivacyTitle: '개인정보 처리방침 →',
+        cardPrivacyDesc: '로컬 저장 구조, 마이크 및 온디바이스 음성 인식 권한 안내, 데이터 미수집 원칙.',
+        footPrivacy: '개인정보 처리방침',
+        footSupport: '기술 지원',
+        footer: '© 2026 Shengjie Zhang · VoxWolf'
+      }
+    };
+
+    function detectLang() {
+      const p = new URLSearchParams(location.search).get('lang');
+      if (p && DATA[p]) return p;
+      const saved = localStorage.getItem('ly_site_lang');
+      if (saved && DATA[saved]) return saved;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('zh-hant') || nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-mo')) return 'zh-Hant';
+      if (nav.startsWith('zh')) return 'zh-Hans';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('ko')) return 'ko';
+      return 'en';
+    }
+
+    function render(lang) {
+      const t = DATA[lang] || DATA.en;
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+      localStorage.setItem('ly_site_lang', lang);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const q = '?lang=' + encodeURIComponent(lang);
+      document.getElementById('brand-link').href = 'index.html' + q;
+      document.getElementById('btn-support').href = 'support.html' + q;
+      document.getElementById('btn-privacy').href = 'privacy.html' + q;
+      document.getElementById('card-privacy').href = 'privacy.html' + q;
+      document.getElementById('card-support').href = 'support.html' + q;
+      document.getElementById('foot-privacy').href = 'privacy.html' + q;
+      document.getElementById('foot-support').href = 'support.html' + q;
+
+      document.getElementById('brand-name').textContent = t.brand;
+      document.getElementById('hero-badge').textContent = t.badge;
+      document.getElementById('hero-title').textContent = t.title;
+      document.getElementById('hero-subtitle').textContent = t.subtitle;
+      document.getElementById('btn-support').textContent = t.btnSupport;
+      document.getElementById('btn-privacy').textContent = t.btnPrivacy;
+      document.getElementById('btn-hub').textContent = t.btnHub;
+      document.getElementById('squad-heading').textContent = t.squadHeading;
+      document.getElementById('features-heading').textContent = t.featuresHeading;
+      document.getElementById('card-privacy-title').textContent = t.cardPrivacyTitle;
+      document.getElementById('card-privacy-desc').textContent = t.cardPrivacyDesc;
+      document.getElementById('card-support-title').textContent = t.cardSupportTitle;
+      document.getElementById('card-support-desc').textContent = t.cardSupportDesc;
+      document.getElementById('foot-privacy').textContent = t.footPrivacy;
+      document.getElementById('foot-support').textContent = t.footSupport;
+      document.getElementById('footer-copy').textContent = t.footer;
+
+      document.getElementById('trust-pills').innerHTML = t.pills.map(p => `<span class="pill">✓ ${p}</span>`).join('');
+      document.getElementById('squad-cards').innerHTML = t.squad.map(s => `<article class="card"><span class="tag ${s.cls}">${s.tag}</span><h3>${s.t}</h3><p>${s.d}</p></article>`).join('');
+      document.getElementById('features').innerHTML = t.features.map(f => `<article class="card"><h3>${f.t}</h3><p>${f.d}</p></article>`).join('');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        history.replaceState(null, '', '?lang=' + encodeURIComponent(lang));
+        render(lang);
+      });
+    });
+
+    render(detectLang());
+  </script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy · 狼牙 (VoxWolf)</title>
+  <meta name="description" content="Privacy Policy for VoxWolf (狼牙) iOS App. 100% on-device offline architecture, zero personal data collection." />
+  <link rel="icon" type="image/png" href="app-icon.png" />
+  <style>
+    :root {
+      --bg: #07080E;
+      --surface: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #F8FAFC;
+      --text-secondary: rgba(235, 241, 255, 0.76);
+      --text-tertiary: rgba(235, 241, 255, 0.48);
+      --amber: #FF6B2C;
+      --gold: #FFB53D;
+      --mint: #10B981;
+      --warm-pearl: #FFE2C8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; line-height: 1.72; -webkit-font-smoothing: antialiased; }
+    body {
+      background-image:
+        radial-gradient(600px 380px at 12% 0%, rgba(255, 107, 44, 0.22), transparent 65%),
+        radial-gradient(520px 340px at 88% 4%, rgba(16, 185, 129, 0.14), transparent 62%);
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      background: var(--surface); color: var(--text-secondary); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--amber), var(--gold));
+      color: #07080E; border-color: transparent;
+    }
+    .hero-card {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.13), rgba(255, 107, 44, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      border-radius: 22px; padding: 24px; margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px;
+      background: linear-gradient(135deg, #FFFFFF, var(--warm-pearl) 65%, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .meta { font-size: 12px; color: var(--text-tertiary); margin-bottom: 12px; }
+    .summary { color: var(--text-secondary); font-size: 14px; }
+    .section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 20px; margin-bottom: 12px;
+    }
+    .section h2 { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .section p, .section li { font-size: 14px; color: var(--text-secondary); }
+    .section p + p { margin-top: 8px; }
+    .section ul { padding-left: 20px; margin-top: 6px; }
+    .section li { margin-bottom: 5px; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; color: var(--text-tertiary); }
+    .nav-links { display: flex; gap: 16px; }
+    code { background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 5px; font-size: 13px; color: var(--warm-pearl); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" id="brand-link" href="index.html">
+        <img src="app-icon.png" alt="VoxWolf Icon" />
+        <span id="brand-name">狼牙 · VoxWolf</span>
+      </a>
+      <nav class="lang-bar" aria-label="Language">
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-card">
+        <h1 id="page-title"></h1>
+        <div class="meta" id="page-meta"></div>
+        <p class="summary" id="page-summary"></p>
+      </section>
+      <div id="sections"></div>
+    </main>
+
+    <footer class="nav-footer">
+      <span id="footer-copy"></span>
+      <div class="nav-links">
+        <a id="link-home" href="index.html"></a>
+        <a id="link-support" href="support.html"></a>
+        <a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const PRIVACY = {
+      'zh-Hans': {
+        docTitle: '隐私政策 · 狼牙 (VoxWolf)',
+        brand: '狼牙 · VoxWolf',
+        title: '隐私政策',
+        meta: '应用名称：狼牙（VoxWolf） · 开发者：Shengjie Zhang · 生效与更新日期：2026-12-29',
+        summary: '核心承诺：「狼牙」（海外显示名称 VoxWolf）是一款 100% 纯本地运行、永久免费、无广告、无内购的 iOS 语音提醒与记忆复习应用。我们不设任何后台服务器，无需注册账号，不接入任何第三方广告/分析/追踪 SDK，亦不收集、不传输、不共享或出售您的任何个人数据或录音内容。',
+        linkHome: '← 返回主页',
+        linkSupport: '技术支持与 FAQ',
+        footer: '© 2026 Shengjie Zhang · 狼牙 (VoxWolf)',
+        sections: [
+          {
+            h: '1. 我们收集哪些数据',
+            p: ['不收集任何数据（Data Not Collected）。本应用不会向开发者服务器或任何第三方发送网络请求，不收集您的姓名、手机号、邮箱、设备标识符（IDFA/IDFV）、地理位置、通讯录、语音录音、日程文本、崩溃日志或行为统计数据。']
+          },
+          {
+            h: '2. 本地数据存储与用户控制',
+            ul: [
+              '<strong>存储内容：</strong>您创建的语音任务标题、备注、触发时间、艾宾浩斯复习进度、特工唤醒词配置及本地原声录音切片（<code>.caf</code>）。',
+              '<strong>存储位置：</strong>100% 仅保存在您 iPhone 本机的应用沙盒与同应用组容器（<code>group.com.shengjie.langya</code>）中，仅用于主应用、灵动岛实时活动及桌面/锁屏小组件之间的本机状态同步。',
+              '<strong>随时清理与删除：</strong>您可随时在应用内「指挥部 → 本地存储与数据管理」一键清除全部原声录音文件或重置所有任务数据；卸载本应用后，iOS 系统将立即彻底删除全部本机数据，开发者侧不存在任何云端副本。'
+            ]
+          },
+          {
+            h: '3. 系统权限使用说明（按需授权）',
+            ul: [
+              '<strong>麦克风权限（NSMicrophoneUsageDescription）：</strong>仅当您主动按下操作按钮、锁屏快捷按钮或应用内录音键时用于采集口语指令并保存本机原声回放切片，绝不在后台静默录音或外传。',
+              '<strong>语音识别权限（NSSpeechRecognitionUsageDescription）：</strong>调用 Apple 原生 <code>SFSpeechRecognizer</code>（在设备支持离线语音包时强制开启 <code>requiresOnDeviceRecognition = true</code> 纯端侧识别），将您的口语指令实时转为提醒标题与时间。',
+              '<strong>本地通知权限：</strong>仅用于在您设定的提醒时刻通过系统 <code>UNUserNotificationCenter</code> 发送本机准点提醒与未完成跟进提醒，不涉及远程推送服务器。',
+              '<strong>实时活动与小组件：</strong>仅用于在本机灵动岛、锁屏或主屏幕展示录音反馈与近期任务倒计时。'
+            ]
+          },
+          {
+            h: '4. 第三方服务与追踪声明',
+            p: ['本应用不集成任何第三方 SDK、广告网络、统计分析工具或跨应用追踪代码（<code>NSPrivacyTracking = false</code>）。']
+          },
+          {
+            h: '5. 儿童隐私',
+            p: ['本应用不收集包括 13 周岁（或适用司法管辖区规定年龄）以下儿童在内的任何用户的个人信息。']
+          },
+          {
+            h: '6. 政策更新与联系方式',
+            p: [
+              '若未来版本变更数据处理方式，我们将在应用内及本页面同步更新隐私政策与生效日期。',
+              '如有任何隐私相关疑问，请发送邮件至：<a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a>，或在 <a href="https://github.com/1401788197/langya-site/issues" target="_blank" rel="noopener">GitHub Issues</a> 留言。'
+            ]
+          }
+        ]
+      },
+      'zh-Hant': {
+        docTitle: '隱私權政策 · 狼牙 (VoxWolf)',
+        brand: '狼牙 · VoxWolf',
+        title: '隱私權政策',
+        meta: '應用程式名稱：狼牙（VoxWolf） · 開發者：Shengjie Zhang · 生效與更新日期：2026-12-29',
+        summary: '核心承諾：「狼牙」（VoxWolf）是一款 100% 純本機運作、完全免費、無廣告、無內購的 iOS 語音提醒與記憶複習應用程式。我們沒有後端伺服器、無帳號系統、未整合任何第三方追蹤或廣告 SDK，亦不蒐集、不傳輸、不共享或出售您的任何個人資料或語音錄音。',
+        linkHome: '← 返回首頁',
+        linkSupport: '技術支援與 FAQ',
+        footer: '© 2026 Shengjie Zhang · 狼牙 (VoxWolf)',
+        sections: [
+          {
+            h: '1. 我們蒐集哪些資料',
+            p: ['不蒐集任何資料。本應用程式不會向開發者或任何第三方發送網路請求，不蒐集姓名、聯絡方式、裝置識別碼（IDFA/IDFV）、位置、語音音訊或使用分析資料。']
+          },
+          {
+            h: '2. 本機資料儲存與刪除',
+            ul: [
+              '<strong>儲存內容：</strong>您的語音提醒標題、備註、排程時間、複習進度、特工設定與本機原聲錄音檔。',
+              '<strong>儲存位置：</strong>僅儲存於您 iPhone 本機沙盒與 App Group 容器（<code>group.com.shengjie.langya</code>），供主程式、動態島與小工具於本機同步顯示。',
+              '<strong>刪除方式：</strong>您可隨時於「指揮部 → 本機儲存與資料管理」一鍵清除錄音快取或重置全部資料；解除安裝後 iOS 會立即清除所有本機資料。'
+            ]
+          },
+          {
+            h: '3. 系統權限說明',
+            ul: [
+              '<strong>麥克風（NSMicrophoneUsageDescription）：</strong>僅在您主動按下錄音鍵或動作按鈕時於本機錄製語音指令。',
+              '<strong>語音辨識（NSSpeechRecognitionUsageDescription）：</strong>優先使用 iOS 裝置端離線語音引擎將口語轉為提醒文字與時間。',
+              '<strong>通知與即時動態：</strong>僅用於在本機發送準點提醒與顯示動態島倒數計時。'
+            ]
+          },
+          {
+            h: '4. 第三方服務與追蹤聲明',
+            p: ['本應用程式未整合任何第三方 SDK、廣告或跨應用追蹤技術（<code>NSPrivacyTracking = false</code>）。']
+          },
+          {
+            h: '5. 聯絡方式',
+            p: ['如有疑問請聯絡：<a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a> · <a href="https://github.com/1401788197/langya-site/issues" target="_blank" rel="noopener">GitHub Issues</a>']
+          }
+        ]
+      },
+      'en': {
+        docTitle: 'Privacy Policy · VoxWolf',
+        brand: 'VoxWolf',
+        title: 'Privacy Policy',
+        meta: 'App: VoxWolf (狼牙) · Developer: Shengjie Zhang · Effective & Updated: 2026-12-29',
+        summary: 'Core promise: VoxWolf is a 100% on-device, free, ad-free iOS voice reminder and spaced-repetition app. We operate zero backend servers, require no user accounts, embed zero third-party ad, analytics, or tracking SDKs, and do not collect, transmit, share, or sell any personal data or voice recordings.',
+        linkHome: '← Home',
+        linkSupport: 'Support & FAQ',
+        footer: '© 2026 Shengjie Zhang · VoxWolf',
+        sections: [
+          {
+            h: '1. Data We Collect',
+            p: ['None (Data Not Collected). VoxWolf makes no network requests to the developer or third parties. We never collect names, email addresses, device identifiers (IDFA/IDFV), location, contacts, audio clips, transcripts, crash logs, or usage analytics.']
+          },
+          {
+            h: '2. Local On-Device Storage & Deletion',
+            ul: [
+              '<strong>What is stored locally:</strong> Your task titles, optional notes, trigger timestamps, spaced-repetition stages, custom agent aliases, and local voice clip files (<code>.caf</code>).',
+              '<strong>Where it lives:</strong> Strictly inside your iPhone\'s local sandbox and shared App Group container (<code>group.com.shengjie.langya</code>) so the main app, Dynamic Island Live Activities, and Home/Lock Screen widgets stay in sync on your device.',
+              '<strong>User control & deletion:</strong> You can delete all recorded voice clips or reset all tasks anytime under <em>Command → Local Storage & Data Control</em>. Uninstalling VoxWolf permanently removes all local files via iOS.'
+            ]
+          },
+          {
+            h: '3. System Permissions Used',
+            ul: [
+              '<strong>Microphone (NSMicrophoneUsageDescription):</strong> Accessed only when you actively trigger voice recording via the Action Button, Lock Screen control, or in-app mic button to capture your command and save a local replay clip.',
+              '<strong>Speech Recognition (NSSpeechRecognitionUsageDescription):</strong> Uses Apple\'s native <code>SFSpeechRecognizer</code> (prioritizing on-device offline recognition via <code>requiresOnDeviceRecognition = true</code> whenever supported) to transcribe spoken commands into task titles and schedules.',
+              '<strong>Local Notifications & Live Activities:</strong> Used solely on-device via <code>UNUserNotificationCenter</code> and <code>ActivityKit</code> to display Dynamic Island countdowns and fire scheduled alerts.'
+            ]
+          },
+          {
+            h: '4. Third-Party SDKs & Tracking',
+            p: ['VoxWolf contains zero third-party SDKs, advertising frameworks, analytics tools, or cross-app tracking (<code>NSPrivacyTracking = false</code>).']
+          },
+          {
+            h: '5. Children\'s Privacy',
+            p: ['We do not collect personal information from anyone, including children under 13 (or the applicable minimum age in your jurisdiction).']
+          },
+          {
+            h: '6. Updates & Contact',
+            p: [
+              'If future versions ever change how data is processed, this policy and its effective date will be updated transparently.',
+              'Contact: <a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a> or <a href="https://github.com/1401788197/langya-site/issues" target="_blank" rel="noopener">GitHub Issues</a>.'
+            ]
+          }
+        ]
+      },
+      'ja': {
+        docTitle: 'プライバシーポリシー · VoxWolf',
+        brand: 'VoxWolf',
+        title: 'プライバシーポリシー',
+        meta: 'アプリ名：VoxWolf · 開発者：Shengjie Zhang · 施行・最終更新日：2026-12-29',
+        summary: '基本方針：VoxWolf は 100% 端末内・オフラインで動作する完全無料・広告なしの iOS 音声リマインダー＆暗記復習アプリです。サーバー、アカウント登録、第三者の広告・解析・追跡 SDK は一切使用せず、個人情報や録音データの収集・外部送信・販売を行いません。',
+        linkHome: '← ホームに戻る',
+        linkSupport: 'サポート・FAQ',
+        footer: '© 2026 Shengjie Zhang · VoxWolf',
+        sections: [
+          {
+            h: '1. 収集するデータ',
+            p: ['一切収集しません。開発者や第三者への通信は行わず、氏名・連絡先・端末識別子（IDFA/IDFV）・位置情報・音声データ・利用統計を取得しません。']
+          },
+          {
+            h: '2. 端末内保存と削除',
+            ul: [
+              '<strong>保存場所：</strong>予定テキスト、復習ステージ、録音クリップはすべてお使いの iPhone のローカルサンドボックス（<code>group.com.shengjie.langya</code>）内にのみ保存されます。',
+              '<strong>削除方法：</strong>アプリ内の「コマンド → ローカルストレージ管理」からいつでも録音キャッシュの削除や全データの初期化が可能です。アプリ削除時には端末から完全に消去されます。'
+            ]
+          },
+          {
+            h: '3. システム権限の利用目的',
+            ul: [
+              '<strong>マイク（NSMicrophoneUsageDescription）：</strong>ユーザーが録音ボタンを押した時のみ、音声コマンドの録音と端末内再生クリップ保存のために使用します。',
+              '<strong>音声認識（NSSpeechRecognitionUsageDescription）：</strong>Apple 標準の <code>SFSpeechRecognizer</code>（端末内オフライン認識優先）を用いて音声を予定と時刻へ変換します。',
+              '<strong>通知・ライブアクティビティ：</strong>指定時刻のローカル通知および Dynamic Island カウントダウン表示にのみ使用します。'
+            ]
+          },
+          {
+            h: '4. 第三者 SDK とトラッキング',
+            p: ['第三者 SDK、広告、トラッキングは一切含まれていません（<code>NSPrivacyTracking = false</code>）。お問い合わせ：<a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a>']
+          }
+        ]
+      },
+      'ko': {
+        docTitle: '개인정보 처리방침 · VoxWolf',
+        brand: 'VoxWolf',
+        title: '개인정보 처리방침',
+        meta: '앱 이름: VoxWolf · 개발자: Shengjie Zhang · 시행 및 업데이트: 2026-12-29',
+        summary: '핵심 원칙: VoxWolf는 100% 기기 내 오프라인으로 작동하는 완전 무료·무광고 iOS 음성 리마인더 및 간격 복습 앱입니다. 백엔드 서버, 계정 시스템, 제3자 광고·분석·추적 SDK를 일절 사용하지 않으며 어떠한 개인정보나 음성 녹음도 외부로 수집·전송·판매하지 않습니다.',
+        linkHome: '← 홈으로',
+        linkSupport: '기술 지원 및 FAQ',
+        footer: '© 2026 Shengjie Zhang · VoxWolf',
+        sections: [
+          {
+            h: '1. 수집하는 개인정보',
+            p: ['수집하는 데이터가 전혀 없습니다. 개발자나 외부 서버로 네트워크 요청을 보내지 않으며 이름, 연락처, 기기 식별자(IDFA/IDFV), 위치, 음성 파일 또는 사용 통계를 수집하지 않습니다.']
+          },
+          {
+            h: '2. 로컬 저장 및 삭제',
+            ul: [
+              '<strong>저장 위치:</strong> 모든 일정, 복습 단계 및 원본 음성 클립은 사용자의 iPhone 내부 샌드박스(<code>group.com.shengjie.langya</code>)에만 보관됩니다.',
+              '<strong>삭제 및 초기화:</strong> 앱 내 「커맨드 → 로컬 저장소 및 데이터 관리」에서 언제든 녹음 파일 정리나 전체 초기화를 할 수 있으며, 앱 삭제 시 iOS가 즉시 영구 삭제합니다.'
+            ]
+          },
+          {
+            h: '3. 시스템 권한 안내',
+            ul: [
+              '<strong>마이크(NSMicrophoneUsageDescription):</strong> 사용자가 직접 액션 버튼이나 녹음 버튼을 눌렀을 때만 음성 명령 캡처 및 로컬 다시 듣기 저장에 사용합니다.',
+              '<strong>음성 인식(NSSpeechRecognitionUsageDescription):</strong> Apple 기본 <code>SFSpeechRecognizer</code>(온디바이스 오프라인 우선)를 통해 음성을 일정과 시각으로 변환합니다.',
+              '<strong>로컬 알림 및 실시간 활동:</strong> 기기 내 정각 알림과 다이나믹 아일랜드 카운트다운 표시에만 사용됩니다.'
+            ]
+          },
+          {
+            h: '4. 추적 방지 및 문의',
+            p: ['제3자 SDK 및 앱 간 추적 기능을 전혀 포함하지 않습니다(<code>NSPrivacyTracking = false</code>). 문의: <a href="mailto:shengjie1875@163.com">shengjie1875@163.com</a>']
+          }
+        ]
+      }
+    };
+
+    function detectLang() {
+      const p = new URLSearchParams(location.search).get('lang');
+      if (p && PRIVACY[p]) return p;
+      const saved = localStorage.getItem('ly_site_lang');
+      if (saved && PRIVACY[saved]) return saved;
+      const nav = (navigator.language || 'en').toLowerCase();
+      if (nav.startsWith('zh-hant') || nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-mo')) return 'zh-Hant';
+      if (nav.startsWith('zh')) return 'zh-Hans';
+      if (nav.startsWith('ja')) return 'ja';
+      if (nav.startsWith('ko')) return 'ko';
+      return 'en';
+    }
+
+    function render(lang) {
+      const t = PRIVACY[lang] || PRIVACY.en;
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+      localStorage.setItem('ly_site_lang', lang);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const q = '?lang=' + encodeURIComponent(lang);
+      document.getElementById('brand-link').href = 'index.html' + q;
+      document.getElementById('link-home').href = 'index.html' + q;
+      document.getElementById('link-support').href = 'support.html' + q;
+
+      document.getElementById('brand-name').textContent = t.brand;
+      document.getElementById('page-title').textContent = t.title;
+      document.getElementById('page-meta').textContent = t.meta;
+      document.getElementById('page-summary').textContent = t.summary;
+      document.getElementById('link-home').textContent = t.linkHome;
+      document.getElementById('link-support').textContent = t.linkSupport;
+      document.getElementById('footer-copy').textContent = t.footer;
+
+      const wrap = document.getElementById('sections');
+      wrap.innerHTML = t.sections.map(s => {
+        let body = '';
+        if (s.p) body += s.p.map(x => `<p>${x}</p>`).join('');
+        if (s.ul) body += '<ul>' + s.ul.map(x => `<li>${x}</li>`).join('') + '</ul>';
+        return `<section class="section"><h2>${s.h}</h2>${body}</section>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang;
+        history.replaceState(null, '', '?lang=' + encodeURIComponent(lang));
+        render(lang);
+      });
+    });
+
+    render(detectLang());
+  </script>
+</body>
+</html>
